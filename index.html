@@ -1,169 +1,675 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>ARL SBU Revenue Performance — November 2026</title>
+<title>ARL Daily SBU Sales Flash Report — Dec 01, 2026</title>
 <style>
-:root{--bg:#0f172a;--panel:#1e293b;--line:#334155;--text:#e2e8f0;--mu:#94a3b8;--cyan:#38bdf8;--green:#86efac;--amber:#fbbf24;--red:#fca5a5}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
-main{max-width:1620px;margin:0 auto;padding:22px}
-h1{margin:0;font-size:1.7rem;color:#f8fafc}
-h2{color:var(--cyan);font-size:1.05rem;margin:0 0 12px}
-.meta{color:var(--mu);margin-top:5px;font-size:.95rem}
-.portal-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.portal-nav a{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:#cbd5e1;text-decoration:none;font-weight:600;font-size:.92rem}
-.portal-nav a.active{background:var(--cyan);border-color:var(--cyan);color:#082f49}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center}
-.card .l{color:var(--mu);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
-.card .v{font-size:1.55rem;font-weight:750;margin:6px 0;color:#f8fafc}
-.card .s{color:var(--mu);font-size:.82rem}
-.v.green{color:var(--green)}.v.amber{color:var(--amber)}.v.red{color:var(--red)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
-.panel.warn{border-left:4px solid var(--amber)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.bar{display:flex;align-items:center;gap:9px;margin:5px 0;font-size:.88rem}
-.bar .lbl{width:78px;text-align:right;color:var(--mu);flex:none}
-.bar .track{flex:1;height:16px;background:#0f172a;border-radius:3px;overflow:hidden}
-.bar .track i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8)}
-.bar .val{width:62px;text-align:right;font-variant-numeric:tabular-nums;color:#cbd5e1;flex:none}
-ul.clean{list-style:none;margin:0;padding:0;font-size:.9rem}
-ul.clean li{padding:4px 0;border-bottom:1px solid #263449}
-.mu{color:var(--mu)}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{padding:8px 9px;border-bottom:1px solid #263449;vertical-align:top}
-th{background:#111d32;color:#cbd5e1;text-align:left;position:sticky;top:0;z-index:1;font-size:.8rem;text-transform:uppercase}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-td.c{text-align:center}td.n{width:34px;color:var(--mu)}
-td.note{color:#8fa3bd;font-size:.8rem;min-width:210px}
-tr.tot td{font-weight:750;background:#14253b;border-top:2px solid #475569}
-.good{color:var(--green)}.mid{color:var(--amber)}.bad{color:var(--red)}
-.pos{color:var(--amber)}.neg{color:var(--red)}.ok{color:var(--mu)}
-.wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
-footer{color:#64748b;font-size:.82rem;text-align:center;padding:18px 0}
-#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#050b16ee;padding:16px}
-#gate[hidden]{display:none}
-.gate-card{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
-.gate-card h3{margin:0 0 4px;color:#f8fafc}
-.gate-card input,.gate-card button{width:100%;padding:11px;margin-top:10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--text)}
-.gate-card button{background:var(--cyan);color:#082f49;font-weight:700;cursor:pointer;border:none}
-#err{color:var(--red);margin-top:8px;font-size:.9rem}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;font-size:17px}
+#app{padding:1.5rem 2rem;max-width:1500px;margin:0 auto}
+#loading{text-align:center;padding:3rem;color:#94a3b8;font-size:1.15rem}
+header{border-bottom:1px solid #334155;padding-bottom:1rem;margin-bottom:1.5rem}
+header h1{font-size:1.8rem;color:#f8fafc}
+header .meta{color:#94a3b8;font-size:1rem;margin-top:0.25rem}
+.portal-nav{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.portal-nav a{padding:8px 14px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;text-decoration:none;font-size:.92rem;font-weight:600}
+.portal-nav a:hover{border-color:#38bdf8;color:#f8fafc}
+.portal-nav a.active{background:#38bdf8;border-color:#38bdf8;color:#0f172a}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1.5rem}
+.kpi-card{background:#1e293b;border:1px solid #334155;border-radius:0.75rem;padding:1.1rem;text-align:center;transition:transform 0.2s,box-shadow 0.2s}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.4)}
+.kpi-card .label{color:#94a3b8;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05rem}
+.kpi-card .val{font-size:1.85rem;font-weight:700;color:#f8fafc;margin:0.3rem 0;animation:kpiPop 0.6s ease-out}
+.kpi-card .sub{font-size:0.9rem;color:#94a3b8}
+@keyframes kpiPop{0%{transform:scale(0.92);opacity:0.4}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+@media (max-width:768px){.kpi-row{grid-template-columns:repeat(2,1fr)}.charts-row{grid-template-columns:1fr}.insights-row{grid-template-columns:1fr}.summary-chart-box .canvas-row{flex-direction:column;align-items:center}.canvas-row canvas{width:100%;height:auto}.recon-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.kpi-row{grid-template-columns:1fr}}
+.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.chart-box{background:#1e293b;border:1px solid #334155;border-radius:0.75rem;padding:1rem;box-shadow:0 4px 12px rgba(0,0,0,0.25);transition:box-shadow 0.2s}
+.chart-box:hover{box-shadow:0 6px 20px rgba(56,189,248,0.08)}
+.chart-box h3{font-size:1.05rem;color:#94a3b8;margin-bottom:0.75rem;text-transform:uppercase}
+.bar-wrap{display:flex;flex-direction:column;gap:5px}
+.bar-item{display:flex;align-items:center;gap:0.5rem}
+.bar-item .lbl{width:90px;font-size:0.9rem;text-align:right;color:#94a3b8;flex-shrink:0}
+.bar-item .bar-bg{flex:1;height:20px;background:#1e293b;border-radius:3px;overflow:hidden;position:relative}
+.bar-item .bar-fill{height:100%;border-radius:3px;transition:width 0.5s}
+.bar-item .bar-val{width:80px;font-size:0.9rem;color:#cbd5e1;flex-shrink:0;text-align:right}
+.insights-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.insight-box{background:#1e293b;border:1px solid #334155;border-radius:0.75rem;padding:1rem}
+.insight-box h3{font-size:1rem;color:#f8fafc;margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid #334155}
+.insight-box ul{list-style:none;font-size:0.95rem;line-height:1.6}
+.insight-box li{color:#cbd5e1;padding:0.2rem 0}
+.insight-box li.neg{color:#fca5a5}
+.insight-box li.pos{color:#86efac}
+.recon-card{background:#1e293b;border:1px solid #334155;border-radius:0.75rem;padding:1.5rem;margin-bottom:1.5rem}
+.recon-card h3{color:#38bdf8;margin-bottom:1rem;font-size:1.15rem}
+.recon-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.recon-col h4{color:#94a3b8;font-size:0.95rem;text-transform:uppercase;margin-bottom:0.75rem}
+.recon-col table{width:100%;font-size:1rem}
+.recon-col td{padding:0.35rem 0.5rem;color:#cbd5e1}
+.recon-col .total td{border-top:1px solid #475569;font-weight:700;color:#f8fafc}
+.recon-col .val{text-align:right;font-family:monospace}
+.recon-note{color:#fbbf24;font-size:0.95rem;margin-top:1rem;padding:0.6rem;background:#422006;border-radius:0.5rem}
+.scorecard-table{width:100%;border-collapse:collapse;font-size:0.98rem;background:#1e293b;border-radius:0.75rem;overflow:hidden;border:1px solid #334155}
+.scorecard-table th{background:#0f172a;color:#94a3b8;padding:0.6rem 0.5rem;text-align:left;font-weight:600;position:sticky;top:0;z-index:2;font-size:0.9rem;text-transform:uppercase}
+.scorecard-table th.num{text-align:right}
+.scorecard-table td{padding:0.55rem 0.6rem;border-bottom:1px solid #1e293b;transition:background 0.15s}
+.scorecard-table tbody tr{transition:box-shadow 0.15s}
+.scorecard-table tbody tr:hover{background:#1e3a5f;box-shadow:inset 3px 0 0 #38bdf8}
+.scorecard-table tbody tr.top-performer{background:#1a2f1a}
+.scorecard-table tbody tr.top-performer:hover{background:#1e3a2e;box-shadow:inset 3px 0 0 #4ade80}
+.scorecard-table td.num{text-align:right;font-family:monospace}
+.scorecard-wrap{overflow-x:auto;border-radius:0.75rem;margin-bottom:1.5rem;-webkit-overflow-scrolling:touch}
+.scorecard-controls{display:flex;gap:0.75rem;margin-bottom:0.75rem;align-items:center;flex-wrap:wrap}
+.scorecard-controls select,.scorecard-controls input{background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:0.5rem;padding:0.5rem 0.85rem;font-size:0.95rem}
+.scorecard-controls select:focus,.scorecard-controls input:focus{outline:none;border-color:#38bdf8}
+.scorecard-controls input{min-width:220px}
+.scorecard-controls label{color:#94a3b8;font-size:0.9rem;margin-right:0.25rem}
+.date-filter{display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;margin-bottom:0.75rem;padding:0.75rem;background:#1e293b;border:1px solid #334155;border-radius:0.6rem}
+.date-filter label{color:#94a3b8;font-size:0.85rem}
+.date-filter input[type=date]{background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:0.45rem;padding:0.4rem 0.6rem;font-size:0.9rem}
+.date-filter input[type=date]:focus{outline:none;border-color:#38bdf8}
+.date-filter button{background:#38bdf8;color:#0f172a;border:none;border-radius:0.45rem;padding:0.4rem 0.9rem;font-weight:700;font-size:0.85rem;cursor:pointer}
+.date-filter button.reset{background:#334155;color:#e2e8f0}
+.date-filter button:hover{filter:brightness(1.1)}
+.date-filter .df-status{color:#38bdf8;font-size:0.85rem}
+.chart-stats{display:flex;gap:1rem;margin-bottom:0.75rem;font-size:0.9rem;color:#94a3b8;flex-wrap:wrap}
+.chart-stats span{background:#0f172a;padding:0.25rem 0.6rem;border-radius:0.35rem;border:1px solid #334155}
+.chart-stats b{color:#38bdf8}
+.mom-up{color:#4ade80}
+.mom-down{color:#f87171}
+.mom-neu{color:#fbbf24}
+footer{text-align:center;color:#64748b;font-size:0.85rem;padding:1.5rem 0;border-top:1px solid #1e293b;margin-top:1.5rem}
+.flag-card{background:#451a03;border:1px solid #d97706;border-radius:0.75rem;padding:1rem;margin-bottom:1rem;font-size:0.95rem;color:#fcd34d}
+.flag-card b{color:#fbbf24}
+.vol-cell{color:#7dd3fc}
+.chart-toggle{cursor:pointer;color:#38bdf8;font-size:0.85rem;display:inline-block;margin-left:0.3rem;transition:transform 0.2s}
+.chart-toggle.open{transform:rotate(90deg)}
+.chart-row{display:none}
+.chart-row.open{display:table-row}
+.chart-row td{padding:0;border:none;background:#0f172a}
+.chart-canvas-wrap{padding:0.75rem 1rem}
+.chart-canvas-wrap canvas{background:#1a2332;border-radius:0.5rem;border:1px solid #334155;cursor:pointer}
+.sbu-detail{padding:0 1rem 0.75rem 1rem}
+.sbu-detail-summary{display:flex;gap:0.75rem;flex-wrap:wrap;margin:0.5rem 0}
+.sbu-detail-summary span{background:#1e293b;border:1px solid #334155;border-radius:0.4rem;padding:0.35rem 0.7rem;font-size:0.85rem;color:#cbd5e1}
+.sbu-detail-summary b{color:#38bdf8}
+.sbu-detail-table{overflow-x:auto;border:1px solid #334155;border-radius:0.5rem;background:#1e293b}
+.sbu-detail-table table{width:100%;border-collapse:collapse;font-size:0.88rem}
+.sbu-detail-table th{background:#0f172a;color:#94a3b8;padding:0.4rem 0.6rem;text-align:left;font-weight:600;font-size:0.78rem;text-transform:uppercase;position:sticky;top:0}
+.sbu-detail-table th.num{text-align:right}
+.sbu-detail-table td{padding:0.3rem 0.6rem;border-top:1px solid #1e293b;text-align:left}
+.sbu-detail-table td.num{text-align:right;font-family:monospace}
+.sbu-detail-table td.rev{color:#4ade80}
+.sbu-detail-table tfoot td{background:#0f172a;font-weight:700;color:#f8fafc;border-top:2px solid #334155}
+.sbu-detail-table tfoot td.num{font-family:monospace}
+.summary-chart-box{background:#1e293b;border:1px solid #334155;border-radius:0.75rem;padding:1rem;margin-bottom:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,0.25)}
+.summary-chart-box h3{font-size:1.05rem;color:#94a3b8;margin-bottom:0.75rem;text-transform:uppercase}
+.summary-chart-box .canvas-row{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.summary-chart-box canvas{background:#1a2332;border-radius:0.5rem;border:1px solid #334155;cursor:crosshair}
+#login-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.98);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#login-overlay.hidden{display:none}
+#login-box{background:#1e293b;padding:2.5rem;border-radius:1rem;border:1px solid #334155;width:380px;text-align:center}
+#login-box h2{color:#38bdf8;margin-bottom:0.5rem;font-size:1.5rem}
+#login-box p{color:#94a3b8;margin-bottom:1.5rem;font-size:1rem}
+#login-box input{width:100%;padding:0.85rem;margin:0.35rem 0;border-radius:0.5rem;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:1.05rem}
+#login-box input:focus{outline:none;border-color:#38bdf8}
+#login-box button{width:100%;padding:0.85rem;margin-top:1rem;background:#38bdf8;color:#0f172a;border:none;border-radius:0.5rem;font-weight:700;font-size:1.15rem;cursor:pointer}
+#login-box .err{color:#f87171;margin-top:0.5rem;font-size:0.95rem}
+#loading-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.95);z-index:9998;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#94a3b8;font-size:1.25rem}
+#loading-overlay.hidden{display:none}
+.spinner{width:40px;height:40px;border:3px solid #334155;border-top:3px solid #38bdf8;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
-<div id="gate"><div class="gate-card">
-<h3>ARL Flash Report</h3>
-<div class="mu" style="font-size:.85rem">Sign in to continue</div>
-<input id="u" placeholder="Username" autocomplete="username">
-<input id="p" type="password" placeholder="Password" autocomplete="current-password">
-<button id="go">Sign In</button>
-<div id="err"></div>
+<div id="login-overlay"><div id="login-box">
+<h2>ARL Flash Report</h2><p>December 01, 2026</p>
+<input type="text" id="un" placeholder="Username"><input type="password" id="pw" placeholder="Password">
+<button onclick="auth()">Sign In</button><div class="err" id="login-err"></div>
 </div></div>
-
-<main>
-<nav class="portal-nav">
-<a class="active" href="index.html">1 &middot; Revenue Performance</a>
-<a href="october-tracker.html">2 &middot; October Revenue Tracker</a>
-</nav>
-
+<div id="loading-overlay"><div class="spinner"></div><span>Querying DWH live... this may take 30-45 seconds</span></div>
+<div id="app">
 <header>
-<h1>AKIJ RESOURCE &mdash; SBU Revenue Performance</h1>
-<div class="meta">Period: November 1&ndash;22 &nbsp;|&nbsp; As of 22 November 2026 (Day 22/30) &nbsp;|&nbsp; Actuals: live ERP &nbsp;|&nbsp; Targets: Budget &amp; Forecast, November 2026</div>
+<nav class="portal-nav"><a class="active" href="index.html">1 · ERP Flash Report</a><a href="october-tracker.html">2 · October Revenue Tracker</a></nav>
+<h1>AKIJ RESOURCE — Daily SBU Sales Flash Report</h1>
+<div class="meta">Report Date: December 01, 2026 | Period: Dec 1–1 (Day 1/31, 3.2%) | Source: ERP GL 3010001, 3010002, 3010005, 3010006 (Revenue sub-schedule) | FY 2026-27 | Live</div>
 </header>
 
-<section class="cards">
-<div class="card"><div class="l">Actual Revenue</div><div class="v">860.50 Cr</div><div class="s">November 1&ndash;22</div></div>
-<div class="card"><div class="l">Monthly Budget</div><div class="v">1,706.33 Cr</div><div class="s">Full month</div></div>
-<div class="card"><div class="l">Monthly Forecast</div><div class="v">1,191.92 Cr</div><div class="s">Full month</div></div>
-<div class="card"><div class="l">Achievement vs Budget</div><div class="v amber">50.4%</div><div class="s">Month-to-date</div></div>
-<div class="card"><div class="l">Achievement vs Forecast</div><div class="v amber">72.2%</div><div class="s">Month-to-date</div></div>
-<div class="card"><div class="l">Gap to Budget</div><div class="v red">-845.83 Cr</div><div class="s">MTD actual less budget</div></div>
-</section>
-
-<div class="panel warn">
-<h2>Data basis</h2>
-<p><b>Actual revenue is taken from the official sub-schedule</b> (sheet &ldquo;Revenue from 01-22 November&rdquo;), which is the authoritative month-to-date figure. <b>Budget and Forecast</b> are the full-month November targets from the same workbook. The <b>ERP</b> column shows the iBOS ledger roll-up for 1&ndash;22 Nov and <b>Variance = ERP minus actual</b>; positive means the ledger is higher.</p>
-<p><b>Budget and Forecast are the full-month November targets</b> from the official sub-schedule workbook, so achievement is month-to-date measured against a full-month plan.</p>
-<p><b>G2G</b> (Bongo &amp; MTS &amp; Shipping BADC/BCIC) maps to <b>ERP SBU 77, Daily Trading Company Ltd</b>. This was verified against the file and the system: the sheet&rsquo;s 15&nbsp;Nov G2G value (10.5804 Cr) sits exactly on ERP SBU 77 for 1&ndash;15 Nov, and the November review deck&rsquo;s to-8-Nov figure (7.04 Cr) matches at 7.0398 Cr. A later sheet revision showed 67.9354 Cr, but ERP SBU 77 is only 11.7453 Cr at 17&nbsp;Nov with zero postings that day, so the report uses the ledger figure.</p>
+<div class="flag-card">
+<b>Basis:</b> Revenue = net of sales returns (GL 3010001, 3010002, 3010005 and 3010006, credits − debits). Unallocated cement deliveries (intSBUId=0) map to ACCL (58). ABSL is included as one SBU; ACEL is the tracker name for report SBU 126.<br>
+<b>Targets:</b> No current-period forecast target source is loaded; target achievement is suppressed.
 </div>
 
-<div class="grid2">
-<div class="panel"><h2>Top 8 by actual revenue (Cr)</h2><div class='bar'><span class='lbl'>ASLL</span><span class='track'><i style='width:100.0%'></i></span><span class='val'>342.46</span></div><div class='bar'><span class='lbl'>AEL</span><span class='track'><i style='width:30.9%'></i></span><span class='val'>105.70</span></div><div class='bar'><span class='lbl'>ACCL</span><span class='track'><i style='width:26.8%'></i></span><span class='val'>91.67</span></div><div class='bar'><span class='lbl'>AAFL</span><span class='track'><i style='width:23.9%'></i></span><span class='val'>81.96</span></div><div class='bar'><span class='lbl'>AIL</span><span class='track'><i style='width:20.8%'></i></span><span class='val'>71.32</span></div><div class='bar'><span class='lbl'>G2G</span><span class='track'><i style='width:19.8%'></i></span><span class='val'>67.94</span></div><div class='bar'><span class='lbl'>ARMCL</span><span class='track'><i style='width:7.9%'></i></span><span class='val'>26.89</span></div><div class='bar'><span class='lbl'>NTL</span><span class='track'><i style='width:5.5%'></i></span><span class='val'>18.67</span></div></div>
-<div class="panel"><h2>Lowest achievement vs forecast</h2><ul class="clean"><li><b>AASL</b> 5.9% of forecast <span class='mu'>(0.10 / 1.75 Cr)</span></li><li><b>NJL</b> 11.6% of forecast <span class='mu'>(0.03 / 0.30 Cr)</span></li><li><b>AITL</b> 16.3% of forecast <span class='mu'>(0.20 / 1.20 Cr)</span></li><li><b>AMPL</b> 30.1% of forecast <span class='mu'>(0.18 / 0.60 Cr)</span></li><li><b>ABSL</b> 31.6% of forecast <span class='mu'>(2.27 / 7.17 Cr)</span></li><li><b>AMXL</b> 41.3% of forecast <span class='mu'>(1.90 / 4.60 Cr)</span></li><li><b>ATL</b> 41.5% of forecast <span class='mu'>(0.12 / 0.30 Cr)</span></li><li><b>ACEL</b> 42.7% of forecast <span class='mu'>(0.75 / 1.75 Cr)</span></li></ul></div>
+<div class="kpi-row" id="kpi-row"></div>
+
+<div class="summary-chart-box">
+<h3>Portfolio Daily Revenue Trend — Dec 1–1 (BDT Cr)</h3>
+<div class="chart-stats" id="portfolio-stats"></div>
+<div class="canvas-row">
+<canvas id="portfolio-daily" width="640" height="280"></canvas>
+<canvas id="top5-stacked" width="440" height="280"></canvas>
+</div>
 </div>
 
-<div class="panel">
-<h2>SBU-wise revenue: actual vs budget vs forecast</h2>
-<div class="wrap">
+<div class="charts-row">
+<div class="chart-box"><h3>MTD Revenue — Top 15 SBUs (Cr)</h3><div class="bar-wrap" id="mtd-chart"></div></div>
+<div class="chart-box"><h3>MoM Momentum Distribution</h3><div class="bar-wrap" id="mom-chart"></div></div>
+</div>
+
+<div class="insights-row" id="insights-row"></div>
+
+<div class="recon-card">
+<h3>Revenue Reconciliation — MTD Dec 1–1</h3>
+<div class="recon-grid">
+<div class="recon-col">
+<h4>Our Report Total (sub-schedule)</h4>
 <table>
-<thead><tr>
-<th>#</th><th>Code</th><th>SBU</th><th>UOM</th>
-<th class="num">Actual</th><th class="num">Budget</th><th class="num">Forecast</th>
-<th class="num">Ach vs Budget</th><th class="num">Ach vs Forecast</th><th class="num">ERP</th><th class="num">Variance</th>
-</tr></thead>
-<tbody>
-<tr><td class='n'>1</td><td>&mdash;</td><td>G2G (Bongo &amp; MTS &amp; Shipping BADC/BCIC)</td><td class='c'>Service</td><td class='num'>67.9354</td><td class='num'>131.9805</td><td class='num'>146.6450</td><td class='num bad'>51.5%</td><td class='num'>46.3%</td><td class='num'>17.4621</td><td class='num neg'>-50.4733</td></tr>
-<tr><td class='n'>2</td><td>ACCL</td><td>Akij Cement Company Ltd.</td><td class='c'>M.Ton</td><td class='num'>91.6675</td><td class='num'>189.7000</td><td class='num'>191.0800</td><td class='num bad'>48.3%</td><td class='num'>48.0%</td><td class='num'>91.6675</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>3</td><td>AIL</td><td>Akij Ispat Ltd.</td><td class='c'>M.Ton</td><td class='num'>71.3208</td><td class='num'>134.9013</td><td class='num'>125.3000</td><td class='num bad'>52.9%</td><td class='num'>56.9%</td><td class='num'>71.3208</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>4</td><td>APFIL</td><td>Akij Poly Fibre Industries Ltd.</td><td class='c'>PCS</td><td class='num'>10.4536</td><td class='num'>21.2362</td><td class='num'>21.2362</td><td class='num bad'>49.2%</td><td class='num'>49.2%</td><td class='num'>10.4536</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>5</td><td>ARMCL</td><td>Akij Ready Mix Concrete Ltd.</td><td class='c'>CFT</td><td class='num'>26.8930</td><td class='num'>49.2737</td><td class='num'>46.8750</td><td class='num bad'>54.6%</td><td class='num'>57.4%</td><td class='num'>26.8930</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>6</td><td>ABSL</td><td>Akij Building Solutions Ltd.</td><td class='c'>M.Ton</td><td class='num'>2.2660</td><td class='num'>52.8629</td><td class='num'>7.1719</td><td class='num bad'>4.3%</td><td class='num'>31.6%</td><td class='num'>2.2660</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>7</td><td>AEL</td><td>Akij Essentials Ltd.</td><td class='c'>M.Ton</td><td class='num'>105.7048</td><td class='num'>454.1154</td><td class='num'>147.4121</td><td class='num bad'>23.3%</td><td class='num'>71.7%</td><td class='num'>105.7048</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>8</td><td>BTL</td><td>Bongo &amp; Daily (Coal)</td><td class='c'>M.Ton</td><td class='num'>0.0508</td><td class='num'>113.6567</td><td class='num'>0.0000</td><td class='num bad'>0.0%</td><td class='num'>&mdash;</td><td class='num'>0.0508</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>9</td><td>ACL</td><td>Akij Commodities Ltd.</td><td class='c'>M.Ton</td><td class='num'>9.2128</td><td class='num'>3.2464</td><td class='num'>9.4361</td><td class='num good'>283.8%</td><td class='num'>97.6%</td><td class='num'>9.2128</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>10</td><td>ASLL</td><td>Akij Shipping Line Ltd.</td><td class='c'>Service</td><td class='num'>342.4580</td><td class='num'>292.4602</td><td class='num'>292.4602</td><td class='num good'>117.1%</td><td class='num'>117.1%</td><td class='num'>156.0840</td><td class='num neg'>-186.3741</td></tr>
-<tr><td class='n'>11</td><td>ALEL</td><td>Akij Light Engineering Ltd.</td><td class='c'>PCS</td><td class='num'>15.6437</td><td class='num'>26.1318</td><td class='num'>27.3861</td><td class='num bad'>59.9%</td><td class='num'>57.1%</td><td class='num'>15.6437</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>12</td><td>ATL</td><td>Akij Telecom Ltd.</td><td class='c'>PCS</td><td class='num'>0.1245</td><td class='num'>1.8000</td><td class='num'>0.3000</td><td class='num bad'>6.9%</td><td class='num'>41.5%</td><td class='num'>0.1245</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>13</td><td>AITL</td><td>Akij Infotech Ltd.</td><td class='c'>PCS</td><td class='num'>0.1962</td><td class='num'>4.9500</td><td class='num'>1.2000</td><td class='num bad'>4.0%</td><td class='num'>16.3%</td><td class='num'>0.1962</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>14</td><td>BPL</td><td>Blue Pill Limited.</td><td class='c'>PCS</td><td class='num'>0.1665</td><td class='num'>7.5000</td><td class='num'>0.3000</td><td class='num bad'>2.2%</td><td class='num'>55.5%</td><td class='num'>0.1665</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>15</td><td>iBOS</td><td>iBOS Limited.</td><td class='c'>Service</td><td class='num'>1.1282</td><td class='num'>2.7847</td><td class='num'>2.5969</td><td class='num bad'>40.5%</td><td class='num'>43.4%</td><td class='num'>1.1745</td><td class='num pos'>+0.0463</td></tr>
-<tr><td class='n'>16</td><td>AAFL</td><td>Akij Agro Feed Ltd.</td><td class='c'>M. Ton</td><td class='num'>81.9597</td><td class='num'>96.2000</td><td class='num'>111.9300</td><td class='num mid'>85.2%</td><td class='num'>73.2%</td><td class='num'>81.9597</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>17</td><td>ABL</td><td>Akij Breeders Ltd.</td><td class='c'>PCS</td><td class='num'>1.3779</td><td class='num'>2.7788</td><td class='num'>1.9485</td><td class='num bad'>49.6%</td><td class='num'>70.7%</td><td class='num'>1.3779</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>18</td><td>NTL</td><td>Nobayon Traders Ltd.</td><td class='c'>M. Ton</td><td class='num'>18.6721</td><td class='num'>74.6000</td><td class='num'>34.7000</td><td class='num bad'>25.0%</td><td class='num'>53.8%</td><td class='num'>18.6721</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>19</td><td>AASL</td><td>Akij Air Service Ltd.</td><td class='c'>Service</td><td class='num'>0.1038</td><td class='num'>1.7527</td><td class='num'>1.7527</td><td class='num bad'>5.9%</td><td class='num'>5.9%</td><td class='num'>0.1038</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>20</td><td>ALL</td><td>Akij Logistics Ltd.</td><td class='c'>Service</td><td class='num'>1.0253</td><td class='num'>6.9642</td><td class='num'>0.8474</td><td class='num bad'>14.7%</td><td class='num'>121.0%</td><td class='num'>3.1840</td><td class='num pos'>+2.1587</td></tr>
-<tr><td class='n'>21</td><td>AMXL</td><td>Akij Movex Ltd.</td><td class='c'>Service</td><td class='num'>1.8983</td><td class='num'>4.6000</td><td class='num'>4.6000</td><td class='num bad'>41.3%</td><td class='num'>41.3%</td><td class='num'>1.8983</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>22</td><td>ALCL</td><td>AKIJ LifeCare Ltd.</td><td class='c'>PCS</td><td class='num'>6.3128</td><td class='num'>13.5895</td><td class='num'>9.2000</td><td class='num bad'>46.5%</td><td class='num'>68.6%</td><td class='num'>6.3128</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>23</td><td>AAIL</td><td>Akij Automobile Industries Ltd.</td><td class='c'>PCS</td><td class='num'>2.6223</td><td class='num'>4.3898</td><td class='num'>4.3898</td><td class='num bad'>59.7%</td><td class='num'>59.7%</td><td class='num'>2.6223</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>24</td><td>NJL</td><td>Nextjobz Ltd.</td><td class='c'>Service</td><td class='num'>0.0346</td><td class='num'>0.2989</td><td class='num'>0.2989</td><td class='num bad'>11.6%</td><td class='num'>11.6%</td><td class='num'>0.0346</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>25</td><td>AEFL</td><td>Akij Electrofab Ltd.</td><td class='c'>Spool</td><td class='num'>0.3426</td><td class='num'>4.2003</td><td class='num'>0.5000</td><td class='num bad'>8.2%</td><td class='num'>68.5%</td><td class='num'>0.3426</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>26</td><td>ACEL</td><td>AKIJ Consumer Electronics Ltd.</td><td class='c'>PCS</td><td class='num'>0.7469</td><td class='num'>9.2747</td><td class='num'>1.7500</td><td class='num bad'>8.1%</td><td class='num'>42.7%</td><td class='num'>0.7469</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>27</td><td>AMPL</td><td>Akij Mediplex Ltd.</td><td class='c'>Service</td><td class='num'>0.1804</td><td class='num'>1.0826</td><td class='num'>0.6000</td><td class='num bad'>16.7%</td><td class='num'>30.1%</td><td class='num'>0.1804</td><td class='num ok'>+0.0000</td></tr>
-<tr><td class='n'>28</td><td>HRML</td><td>Hashem Rice Mills Ltd. (ERP-only)</td><td class='c'></td><td class='num'>0.0000</td><td class='num'>0.0000</td><td class='num'>0.0000</td><td class='num '>&mdash;</td><td class='num'>&mdash;</td><td class='num'>29.9298</td><td class='num pos'>+29.9298</td></tr>
-<tr><td class='n'>29</td><td>FAL</td><td>Fariq Agro Ltd. (ERP-only)</td><td class='c'></td><td class='num'>0.0000</td><td class='num'>0.0000</td><td class='num'>0.0000</td><td class='num '>&mdash;</td><td class='num'>&mdash;</td><td class='num'>3.9063</td><td class='num pos'>+3.9063</td></tr>
-<tr><td class='n'>30</td><td>AENL</td><td>Akij Engineering Ltd. (ERP-only)</td><td class='c'></td><td class='num'>0.0000</td><td class='num'>0.0000</td><td class='num'>0.0000</td><td class='num '>&mdash;</td><td class='num'>&mdash;</td><td class='num'>0.0070</td><td class='num pos'>+0.0070</td></tr>
-<tr class="tot"><td></td><td></td><td>Total</td><td></td>
-<td class="num">860.50</td><td class="num">1,706.33</td><td class="num">1,191.92</td>
-<td class="num">50.4%</td><td class="num">72.2%</td><td></td><td></td></tr>
-</tbody>
+<tr><td>GL 3010001 Sales (Local)</td><td class="val" id="rpt-gross">—</td></tr>
+<tr><td style="font-size:0.9rem;color:#94a3b8;padding-left:1.5rem">All named ERP SBUs (unmapped journal IDs excluded)</td></tr>
+<tr><td>GL 3010002 Sales (Foreign)</td><td class="val" id="rpt-3010002">—</td></tr>
+<tr><td>GL 3010005 Freight (ASLL, AOCN, AMTL, ASeLL, ASLL-1, ASeLLC)</td><td class="val" id="rpt-freight">—</td></tr>
+<tr><td>GL 3010006 Agency Income</td><td class="val" id="rpt-3010006">—</td></tr>
+<tr class="total"><td>Report Total</td><td class="val" id="rpt-total">—</td></tr>
+</table>
+</div>
+<div class="recon-col">
+<h4>Full GL Reconciliation (all entities)</h4>
+<table>
+<tr><td>GL 3010001 Sales (Local)</td><td class="val" id="full-3010001">—</td></tr>
+<tr><td>GL 3010002 Sales (Foreign)</td><td class="val" id="full-3010002">—</td></tr>
+<tr><td>GL 3010005 Freight Income</td><td class="val" id="full-3010005">—</td></tr>
+<tr><td>GL 3010006 Agency Income</td><td class="val" id="full-3010006">—</td></tr>
+<tr class="total"><td>Revenue Subtotal (3010001+2+5+6)</td><td class="val" id="full-revenue-total">—</td></tr>
+<tr><td>GL 3010004 Other Income (non-operating)</td><td class="val" id="full-3010004">—</td></tr>
+<tr class="total"><td>Full GL Total incl. Other Income</td><td class="val" id="full-total">—</td></tr>
 </table>
 </div>
 </div>
-
-<div class="panel">
-<h2>ERP-only entities (not in the schedule)</h2>
-<ul class="clean"><li><b>HRML</b> &mdash; Hashem Rice Mills Ltd. (ERP-only): <b>29.93 Cr</b> (no schedule line / target)</li><li><b>FAL</b> &mdash; Fariq Agro Ltd. (ERP-only): <b>3.91 Cr</b> (no schedule line / target)</li><li><b>AENL</b> &mdash; Akij Engineering Ltd. (ERP-only): <b>0.01 Cr</b> (no schedule line / target)</li></ul>
-<p class="mu" style="margin:10px 0 0">These carry revenue in the ERP ledger but have no line or target in the sub-schedule. Subtotal: <b>33.84 Cr</b>.</p>
+<div class="recon-note" id="recon-note"></div>
 </div>
 
-<footer>Actuals: official November sub-schedule (to 22 Nov) &middot; ERP cross-check via iBOS &middot; All amounts in BDT crore</footer>
-</main>
+
+<div class="date-filter" id="date-filter">
+<label>Date range:</label>
+<input type="date" id="df-start">
+<label>to</label>
+<input type="date" id="df-end">
+<button onclick="applyDateFilter()">Apply</button>
+<button class="reset" onclick="resetDateFilter()">Reset to MTD</button>
+<span class="df-status" id="df-status"></span>
+</div>
+<div class="scorecard-controls">
+<label>Sort by:</label>
+<select id="scorecard-sort" onchange="sortScorecard()">
+<option value="mtd_rev">MTD Revenue (default)</option>
+<option value="daily_rev">Daily Revenue</option>
+<option value="code">SBU Code A–Z</option>
+<option value="mtd_ach_pct">Ach% High–Low</option>
+<option value="mom_pct">MoM% High–Low</option>
+<option value="yoy_pct">YoY% High–Low</option>
+<option value="proj_rev">Projected M/E</option>
+</select>
+<input type="text" id="scorecard-filter" placeholder="Filter SBUs..." oninput="filterScorecard()">
+</div>
+<div class="scorecard-wrap">
+<table class="scorecard-table">
+<thead id="scorecard-head">
+<tr>
+<th>SBU</th><th class="num">Daily Rev</th><th class="num">DoD%</th><th class="num">MTD Rev</th><th class="num">Monthly Tgt</th><th class="num">MTD Tgt</th><th class="num">Ach%</th>
+<th class="num">MoM%</th><th class="num">YoY%</th><th class="num">FY YTD</th><th class="num">CY YTD</th><th class="num">Proj M/E</th><th>Signal</th>
+<th class="num">MTD Vol</th><th class="num">Daily Vol</th><th></th></tr>
+</thead>
+<tbody id="scorecard-body"></tbody>
+</table>
+</div>
+<footer>Powered by ARL Live Flash Report Engine · ERP GL 3010001, 3010002, 3010005, 3010006 (Revenue sub-schedule) · sms.tblDeliveryHeader · Generated live on December 01, 2026 · Next refresh: reload page</footer>
+</div>
 
 <script>
-const AUTH={'arl.admin':'Flash@2026','cbdo':'CBDO@ARL26'};
-const gate=document.getElementById('gate');
-function signIn(){
-  const u=document.getElementById('u').value.trim(), p=document.getElementById('p').value;
-  if(AUTH[u]===p){sessionStorage.setItem('arl_flash_auth','1');gate.hidden=true;}
-  else document.getElementById('err').textContent='Invalid credentials';
+const CREDS={ 'arl.admin':'Flash@2026', 'cbdo':'CBDO@ARL26' };
+function auth(){
+  let u=document.getElementById('un').value.trim(), p=document.getElementById('pw').value;
+  if(CREDS[u]===p){ document.getElementById('login-overlay').classList.add('hidden'); sessionStorage.setItem('arl_flash_auth','1'); }
+  else document.getElementById('login-err').textContent='Invalid credentials';
 }
-document.getElementById('go').addEventListener('click',signIn);
-document.getElementById('p').addEventListener('keydown',e=>{if(e.key==='Enter')signIn();});
-if(sessionStorage.getItem('arl_flash_auth'))gate.hidden=true;
+window.addEventListener('DOMContentLoaded',()=>{ if(sessionStorage.getItem('arl_flash_auth')) document.getElementById('login-overlay').classList.add('hidden'); });
+document.getElementById('pw').addEventListener('keydown',e=>{ if(e.key==='Enter') auth(); });
+const DE=1, DM=31;
+const M_FACTOR=0.0322580645;
+const SBU_MAP={19:'APFIL',36:'AEL',58:'ACCL',64:'ASLL',69:'ARMCL',72:'BTL_Coal',77:'DyTCL',79:'AOCN',80:'ASLL-1',81:'AMTL',82:'iBOS',83:'BPL',84:'AITL',86:'HRML',87:'FAL',88:'ASeLL',91:'NTL',98:'ABSL',99:'ACL',102:'AIL',103:'ALL',109:'AAFL',110:'ASeLLC',111:'SATHS',114:'ALEL',115:'AAIL',116:'ALCL',118:'ATL',120:'AEFL',122:'AASL',123:'AENL',124:'ABL',126:'ACEL',128:'AMXL',129:'NJL',132:'AMPL'};
+const MONTH_TARGETS={};
+const TD=[{'d':'2026-12-01','s':19,'v':0.02484},{'d':'2026-12-01','s':36,'v':4.657271},{'d':'2026-12-01','s':58,'v':2.200936},{'d':'2026-12-01','s':64,'v':0.677176},{'d':'2026-12-01','s':69,'v':1.021893},{'d':'2026-12-01','s':77,'v':6.721459},{'d':'2026-12-01','s':79,'v':0.179756},{'d':'2026-12-01','s':80,'v':0.091563},{'d':'2026-12-01','s':81,'v':0.148764},{'d':'2026-12-01','s':82,'v':0.0145},{'d':'2026-12-01','s':84,'v':0.04144},{'d':'2026-12-01','s':86,'v':3.165943},{'d':'2026-12-01','s':87,'v':0.433196},{'d':'2026-12-01','s':88,'v':0.117771},{'d':'2026-12-01','s':91,'v':0.327862},{'d':'2026-12-01','s':98,'v':0.773034},{'d':'2026-12-01','s':99,'v':0.0936},{'d':'2026-12-01','s':102,'v':0.70565},{'d':'2026-12-01','s':103,'v':0.010562},{'d':'2026-12-01','s':109,'v':3.19454},{'d':'2026-12-01','s':110,'v':0.010698},{'d':'2026-12-01','s':114,'v':0.0},{'d':'2026-12-01','s':115,'v':0.02696},{'d':'2026-12-01','s':116,'v':0.309039},{'d':'2026-12-01','s':120,'v':0.0214},{'d':'2026-12-01','s':122,'v':0.003881},{'d':'2026-12-01','s':124,'v':0.0257},{'d':'2026-12-01','s':126,'v':0.04495}];
+const TD_BDT={19:{'2026-12-01':248400.0},36:{'2026-12-01':46572713.5},58:{'2026-12-01':22009364.0},64:{'2026-12-01':6771763.129028},69:{'2026-12-01':10218937.73},77:{'2026-12-01':67214594.273},79:{'2026-12-01':1797565.0},80:{'2026-12-01':915635.5095},81:{'2026-12-01':1487640.0},82:{'2026-12-01':145000.0},84:{'2026-12-01':414400.0},86:{'2026-12-01':31659438.289},87:{'2026-12-01':4331960.0},88:{'2026-12-01':1177715.0},91:{'2026-12-01':3278627.75},98:{'2026-12-01':7730347.0},99:{'2026-12-01':936000.0},102:{'2026-12-01':7056500.0},103:{'2026-12-01':105620.0},109:{'2026-12-01':31945403.2},110:{'2026-12-01':106981.9015},114:{'2026-12-01':0.0},115:{'2026-12-01':269600.0},116:{'2026-12-01':3090391.57},120:{'2026-12-01':214000.0},122:{'2026-12-01':38812.59},124:{'2026-12-01':257000.0},126:{'2026-12-01':449500.0}};
+const ORD_TD=[{'d':'2026-12-01','s':19,'c':1},{'d':'2026-12-01','s':36,'c':91},{'d':'2026-12-01','s':58,'c':61},{'d':'2026-12-01','s':69,'c':20},{'d':'2026-12-01','s':84,'c':3},{'d':'2026-12-01','s':86,'c':2},{'d':'2026-12-01','s':87,'c':1},{'d':'2026-12-01','s':98,'c':2},{'d':'2026-12-01','s':99,'c':2},{'d':'2026-12-01','s':102,'c':20},{'d':'2026-12-01','s':109,'c':163},{'d':'2026-12-01','s':114,'c':106},{'d':'2026-12-01','s':115,'c':1},{'d':'2026-12-01','s':120,'c':1},{'d':'2026-12-01','s':124,'c':4}];
+const ORD_MTD={19:1,36:91,58:61,69:20,84:3,86:2,87:1,98:2,99:2,102:20,109:163,114:106,115:1,120:1,124:4};
+const ORD_DAILY={19:1,36:91,58:61,69:20,84:3,86:2,87:1,98:2,99:2,102:20,109:163,114:106,115:1,120:1,124:4};
+const HIST_REV={19:{'2026-07-01':0.14145,'2026-07-02':0.203688,'2026-07-03':0.222798,'2026-07-06':0.533912,'2026-07-07':0.52842,'2026-07-08':0.498747,'2026-07-09':0.3268,'2026-07-10':0.21666,'2026-07-11':0.206139,'2026-07-12':0.861196,'2026-07-13':0.426047,'2026-07-14':0.511993,'2026-07-15':0.761309,'2026-07-16':0.394303,'2026-07-17':0.365441,'2026-07-18':0.358041,'2026-07-19':0.397035,'2026-07-20':0.25619,'2026-07-21':1.265647,'2026-07-22':0.774242,'2026-07-23':1.091347,'2026-07-24':0.869225,'2026-07-25':0.576421,'2026-07-26':0.702839,'2026-07-27':1.22947,'2026-07-28':0.948258,'2026-07-29':0.952197,'2026-07-30':0.873383,'2026-07-31':6.294285,'2026-08-03':0.03354,'2026-08-04':0.398777,'2026-08-06':0.243616,'2026-08-07':0.45839,'2026-08-08':0.26136,'2026-08-09':0.03526,'2026-08-10':0.229382,'2026-08-11':0.68847,'2026-08-12':0.1863,'2026-08-13':0.330001,'2026-08-14':0.236786,'2026-08-15':0.771138,'2026-08-16':0.570889,'2026-08-17':1.021978,'2026-08-18':0.699926,'2026-08-19':0.954338,'2026-08-20':0.445601,'2026-08-21':0.688266,'2026-08-22':0.866816,'2026-08-23':0.645485,'2026-08-24':0.903562,'2026-08-25':1.352935,'2026-08-26':0.785822,'2026-08-27':0.368547,'2026-08-28':0.567442,'2026-08-29':0.419422,'2026-08-30':0.555495,'2026-08-31':6.601239,'2026-09-01':0.042566,'2026-09-02':0.054771,'2026-09-06':0.3201,'2026-09-07':0.087874,'2026-09-08':0.425632,'2026-09-09':0.291138,'2026-09-10':0.580351,'2026-09-11':0.621385,'2026-09-12':0.28694,'2026-09-13':0.831912,'2026-09-14':0.561355,'2026-09-15':0.509169,'2026-09-16':0.3634,'2026-09-17':0.917706,'2026-09-18':0.592935,'2026-09-19':1.667326,'2026-09-20':0.450038,'2026-09-21':0.450597,'2026-09-22':1.078227,'2026-09-23':0.817144,'2026-09-24':0.852127,'2026-09-25':0.231505,'2026-09-26':0.407497,'2026-09-27':0.770245,'2026-09-28':0.771363,'2026-09-29':1.613328,'2026-09-30':5.652166,'2026-10-01':0.112912,'2026-10-02':0.021156,'2026-10-03':0.17976,'2026-10-04':0.081731,'2026-10-05':0.344505,'2026-10-07':0.5285,'2026-10-08':0.525172,'2026-10-09':0.80525,'2026-10-10':0.138,'2026-10-11':0.440883,'2026-10-12':0.852111,'2026-10-13':0.413347,'2026-10-14':0.77492,'2026-10-15':0.6002,'2026-10-16':0.329386,'2026-10-17':0.481571,'2026-10-18':0.709891,'2026-10-19':0.341403,'2026-10-20':0.429332,'2026-10-22':0.960532,'2026-10-23':0.5548,'2026-10-24':0.891661,'2026-10-25':1.106725,'2026-10-26':0.789258,'2026-10-27':0.340037,'2026-10-28':0.874489,'2026-10-29':1.045895,'2026-10-30':0.406913,'2026-10-31':7.753081,'2026-11-01':0.33245,'2026-11-02':0.150724,'2026-11-04':0.092287,'2026-11-06':0.725667,'2026-11-07':0.35346,'2026-11-09':0.31175,'2026-11-10':0.655504,'2026-11-11':0.19441,'2026-11-12':0.920062,'2026-11-13':0.535083,'2026-11-14':0.13731,'2026-11-15':0.588189,'2026-11-16':1.401625,'2026-11-17':0.514196,'2026-11-18':1.44317,'2026-11-19':0.42378,'2026-11-20':0.081621,'2026-11-21':0.673707,'2026-11-22':0.918632,'2026-11-23':0.777852,'2026-11-24':1.002592,'2026-11-25':0.541579,'2026-11-26':0.731998,'2026-11-27':0.634633,'2026-11-28':0.853663,'2026-11-29':0.839491,'2026-11-30':6.98385,'2026-12-01':0.02484},36:{'2026-07-01':3.156234,'2026-07-02':3.448441,'2026-07-03':2.21113,'2026-07-04':3.322191,'2026-07-05':3.50075,'2026-07-06':3.526656,'2026-07-07':4.870146,'2026-07-08':4.268171,'2026-07-09':3.973782,'2026-07-10':2.833592,'2026-07-11':4.124074,'2026-07-12':2.962938,'2026-07-13':3.514154,'2026-07-14':3.803882,'2026-07-15':4.224676,'2026-07-16':4.734123,'2026-07-17':4.002966,'2026-07-18':6.797264,'2026-07-19':4.895012,'2026-07-20':4.419236,'2026-07-21':5.421873,'2026-07-22':8.231251,'2026-07-23':6.406148,'2026-07-24':4.18391,'2026-07-25':7.286274,'2026-07-26':9.366835,'2026-07-27':7.687104,'2026-07-28':7.743909,'2026-07-29':8.492076,'2026-07-30':7.680462,'2026-07-31':9.202601,'2026-08-01':6.208893,'2026-08-02':6.095158,'2026-08-03':4.697297,'2026-08-04':5.787736,'2026-08-05':5.002153,'2026-08-06':8.02366,'2026-08-07':3.119414,'2026-08-08':6.164282,'2026-08-09':7.025295,'2026-08-10':10.0105,'2026-08-11':7.036219,'2026-08-12':7.722714,'2026-08-13':21.492458,'2026-08-14':4.046262,'2026-08-15':16.292662,'2026-08-16':7.415329,'2026-08-17':11.388248,'2026-08-18':21.552529,'2026-08-19':11.306601,'2026-08-20':8.668832,'2026-08-21':3.755959,'2026-08-22':8.604145,'2026-08-23':15.098693,'2026-08-24':7.988772,'2026-08-25':6.364774,'2026-08-26':4.023749,'2026-08-27':7.375783,'2026-08-28':3.693679,'2026-08-29':7.040599,'2026-08-30':5.18931,'2026-08-31':9.633564,'2026-09-01':5.514507,'2026-09-02':5.019481,'2026-09-03':4.97194,'2026-09-04':4.098869,'2026-09-05':4.244815,'2026-09-06':3.564224,'2026-09-07':6.171834,'2026-09-08':4.734429,'2026-09-09':4.443302,'2026-09-10':5.367982,'2026-09-11':4.287573,'2026-09-12':5.03498,'2026-09-13':3.798664,'2026-09-14':5.094086,'2026-09-15':5.553314,'2026-09-16':4.694949,'2026-09-17':4.987657,'2026-09-18':4.044091,'2026-09-19':4.846816,'2026-09-20':3.408627,'2026-09-21':4.189171,'2026-09-22':3.1883,'2026-09-23':4.262219,'2026-09-24':4.21257,'2026-09-25':3.151972,'2026-09-26':4.414456,'2026-09-27':3.753833,'2026-09-28':4.823802,'2026-09-29':4.892156,'2026-09-30':10.199134,'2026-10-01':3.622227,'2026-10-02':2.345093,'2026-10-03':1.96334,'2026-10-04':2.17919,'2026-10-05':4.571572,'2026-10-06':3.368089,'2026-10-07':5.420874,'2026-10-08':4.867192,'2026-10-09':4.036468,'2026-10-10':3.622504,'2026-10-11':4.701269,'2026-10-12':4.261656,'2026-10-13':5.025992,'2026-10-14':4.263445,'2026-10-15':5.143935,'2026-10-16':4.800205,'2026-10-17':5.449875,'2026-10-18':6.157223,'2026-10-19':6.621857,'2026-10-20':4.288164,'2026-10-21':2.443096,'2026-10-22':2.231625,'2026-10-23':1.650542,'2026-10-24':2.546382,'2026-10-25':3.869637,'2026-10-26':4.383626,'2026-10-27':5.756295,'2026-10-28':4.50079,'2026-10-29':3.929241,'2026-10-30':4.543938,'2026-10-31':8.06486,'2026-11-01':6.672251,'2026-11-02':4.997117,'2026-11-03':5.382644,'2026-11-04':4.967633,'2026-11-05':5.075668,'2026-11-06':3.984058,'2026-11-07':4.681103,'2026-11-08':4.264384,'2026-11-09':4.697027,'2026-11-10':4.062948,'2026-11-11':4.558799,'2026-11-12':5.636631,'2026-11-13':4.422056,'2026-11-14':5.343389,'2026-11-15':4.532407,'2026-11-16':4.476904,'2026-11-17':4.471085,'2026-11-18':5.254261,'2026-11-19':5.367944,'2026-11-20':3.882205,'2026-11-21':5.068954,'2026-11-22':3.90537,'2026-11-23':4.004415,'2026-11-24':4.955194,'2026-11-25':4.109923,'2026-11-26':5.102092,'2026-11-27':3.616568,'2026-11-28':4.63209,'2026-11-29':3.399942,'2026-11-30':8.681753,'2026-12-01':4.657271},58:{'2026-07-01':2.886722,'2026-07-02':4.47974,'2026-07-03':3.228211,'2026-07-04':2.734983,'2026-07-05':6.645373,'2026-07-06':4.449576,'2026-07-07':4.537584,'2026-07-08':3.737208,'2026-07-09':4.108996,'2026-07-10':2.663766,'2026-07-11':3.396769,'2026-07-12':2.009731,'2026-07-13':3.776651,'2026-07-14':4.809887,'2026-07-15':4.734658,'2026-07-16':5.901002,'2026-07-17':4.341327,'2026-07-18':3.231061,'2026-07-19':5.422192,'2026-07-20':3.804566,'2026-07-21':4.459439,'2026-07-22':4.706273,'2026-07-23':4.785215,'2026-07-24':3.344947,'2026-07-25':3.364648,'2026-07-26':5.601885,'2026-07-27':6.540588,'2026-07-28':7.945398,'2026-07-29':7.228732,'2026-07-30':9.414947,'2026-07-31':11.902742,'2026-08-01':1.683818,'2026-08-02':3.189856,'2026-08-03':3.273871,'2026-08-04':3.812079,'2026-08-05':3.160045,'2026-08-06':3.916821,'2026-08-07':3.620015,'2026-08-08':2.823375,'2026-08-09':4.39821,'2026-08-10':5.216255,'2026-08-11':6.081144,'2026-08-12':4.706289,'2026-08-13':4.418404,'2026-08-14':4.738037,'2026-08-15':3.773838,'2026-08-16':5.516371,'2026-08-17':4.920893,'2026-08-18':4.693119,'2026-08-19':5.775746,'2026-08-20':5.879628,'2026-08-21':3.99153,'2026-08-22':3.434502,'2026-08-23':5.29115,'2026-08-24':5.619025,'2026-08-25':5.543714,'2026-08-26':4.244291,'2026-08-27':6.173571,'2026-08-28':5.397901,'2026-08-29':5.105576,'2026-08-30':8.392258,'2026-08-31':15.624356,'2026-09-01':2.547158,'2026-09-02':3.327041,'2026-09-03':3.441816,'2026-09-04':2.439976,'2026-09-05':2.498133,'2026-09-06':3.817176,'2026-09-07':4.34734,'2026-09-08':4.265572,'2026-09-09':3.97703,'2026-09-10':5.363261,'2026-09-11':4.245739,'2026-09-12':3.800395,'2026-09-13':4.67402,'2026-09-14':4.866118,'2026-09-15':5.125602,'2026-09-16':4.968186,'2026-09-17':4.899243,'2026-09-18':3.983575,'2026-09-19':3.39252,'2026-09-20':3.94514,'2026-09-21':6.149773,'2026-09-22':7.738905,'2026-09-23':7.037197,'2026-09-24':7.415026,'2026-09-25':5.965409,'2026-09-26':5.299731,'2026-09-27':6.788632,'2026-09-28':6.758068,'2026-09-29':9.310524,'2026-09-30':17.917645,'2026-10-01':2.506604,'2026-10-02':2.829166,'2026-10-03':2.491645,'2026-10-04':4.158578,'2026-10-05':4.509051,'2026-10-06':3.141242,'2026-10-07':3.391111,'2026-10-08':4.772605,'2026-10-09':3.30139,'2026-10-10':4.18423,'2026-10-11':3.942028,'2026-10-12':5.188081,'2026-10-13':5.698293,'2026-10-14':6.811141,'2026-10-15':5.616012,'2026-10-16':4.071243,'2026-10-17':4.584546,'2026-10-18':5.998957,'2026-10-19':6.970294,'2026-10-20':5.43133,'2026-10-21':4.500704,'2026-10-22':5.141672,'2026-10-23':3.203586,'2026-10-24':3.955649,'2026-10-25':5.98238,'2026-10-26':7.197047,'2026-10-27':8.540024,'2026-10-28':9.502636,'2026-10-29':8.218458,'2026-10-30':9.663928,'2026-10-31':13.898892,'2026-11-01':1.513876,'2026-11-02':1.654721,'2026-11-03':2.091404,'2026-11-04':2.956974,'2026-11-05':4.296388,'2026-11-06':3.47456,'2026-11-07':3.303054,'2026-11-08':4.244762,'2026-11-09':4.20465,'2026-11-10':4.911549,'2026-11-11':4.474273,'2026-11-12':5.359435,'2026-11-13':5.654612,'2026-11-14':4.398513,'2026-11-15':5.540155,'2026-11-16':6.354441,'2026-11-17':6.127137,'2026-11-18':6.134153,'2026-11-19':3.958851,'2026-11-20':2.884902,'2026-11-21':3.720953,'2026-11-22':4.40249,'2026-11-23':6.114437,'2026-11-24':8.332183,'2026-11-25':8.017119,'2026-11-26':10.381276,'2026-11-27':8.530561,'2026-11-28':9.093969,'2026-11-29':11.312139,'2026-11-30':20.143707,'2026-12-01':2.200936},64:{'2026-07-02':0.528,'2026-07-09':1.16778,'2026-07-16':2.80625,'2026-07-20':0.674364,'2026-07-21':0.620069,'2026-07-22':0.643493,'2026-07-24':0.337182,'2026-07-25':0.168591,'2026-07-26':0.2255,'2026-07-27':0.843182,'2026-07-28':0.355591,'2026-07-29':0.630591,'2026-07-30':0.676444,'2026-07-31':37.033419,'2026-08-01':0.619591,'2026-08-02':0.2145,'2026-08-03':0.672682,'2026-08-04':0.2145,'2026-08-05':0.253,'2026-08-06':0.2145,'2026-08-07':0.2585,'2026-08-08':1.266655,'2026-08-09':0.4245,'2026-08-10':0.1155,'2026-08-11':0.506877,'2026-08-12':0.422919,'2026-08-13':0.168959,'2026-08-14':0.168959,'2026-08-15':0.456269,'2026-08-16':0.591609,'2026-08-17':0.487079,'2026-08-18':0.502819,'2026-08-19':0.571239,'2026-08-20':0.516459,'2026-08-21':0.501359,'2026-08-22':0.413358,'2026-08-23':0.586109,'2026-08-24':0.692059,'2026-08-25':0.649559,'2026-08-26':0.509959,'2026-08-27':0.746258,'2026-08-28':0.713459,'2026-08-29':0.636459,'2026-08-30':0.643829,'2026-08-31':26.138104,'2026-09-01':0.367838,'2026-09-02':0.582338,'2026-09-03':0.3025,'2026-09-04':0.976177,'2026-09-05':0.169838,'2026-09-06':0.549338}};
+const HIST_ORD={19:{'2026-07-02':1,'2026-07-03':2,'2026-07-06':6,'2026-07-07':5,'2026-07-08':3,'2026-07-09':3,'2026-07-10':1,'2026-07-12':9,'2026-07-13':3,'2026-07-14':4,'2026-07-15':2,'2026-07-16':5,'2026-07-20':7,'2026-07-21':1,'2026-07-22':7,'2026-07-23':1,'2026-07-25':1,'2026-07-26':4,'2026-07-27':8,'2026-07-28':2,'2026-07-29':1,'2026-07-30':11,'2026-08-03':1,'2026-08-04':3,'2026-08-06':4,'2026-08-08':2,'2026-08-09':1,'2026-08-10':4,'2026-08-11':2,'2026-08-12':6,'2026-08-13':4,'2026-08-15':2,'2026-08-16':2,'2026-08-17':2,'2026-08-18':5,'2026-08-19':1,'2026-08-20':15,'2026-08-21':2,'2026-08-22':1,'2026-08-23':1,'2026-08-24':7,'2026-08-25':13,'2026-08-27':3,'2026-08-28':2,'2026-08-29':3,'2026-08-30':3,'2026-08-31':14,'2026-09-06':4,'2026-09-08':4,'2026-09-09':7,'2026-09-10':3,'2026-09-12':1,'2026-09-13':3,'2026-09-14':3,'2026-09-15':3,'2026-09-17':8,'2026-09-19':1,'2026-09-20':3,'2026-09-21':3,'2026-09-22':2,'2026-09-23':3,'2026-09-24':5,'2026-09-25':1,'2026-09-27':2,'2026-09-28':5,'2026-09-29':6,'2026-09-30':9,'2026-10-02':1,'2026-10-04':1,'2026-10-05':2,'2026-10-07':2,'2026-10-08':9,'2026-10-11':5,'2026-10-12':1,'2026-10-13':1,'2026-10-14':1,'2026-10-15':9,'2026-10-17':1,'2026-10-18':2,'2026-10-19':5,'2026-10-22':2,'2026-10-23':1,'2026-10-24':1,'2026-10-25':6,'2026-10-27':4,'2026-10-28':3,'2026-10-29':11,'2026-10-31':2,'2026-11-02':2,'2026-11-03':1,'2026-11-04':1,'2026-11-05':14,'2026-11-09':4,'2026-11-10':1,'2026-11-11':2,'2026-11-12':3,'2026-11-15':8,'2026-11-17':8,'2026-11-19':2,'2026-11-22':1,'2026-11-23':3,'2026-11-24':4,'2026-11-25':1,'2026-11-26':1,'2026-11-28':1,'2026-11-29':6,'2026-11-30':8,'2026-12-01':1},36:{'2026-07-01':22,'2026-07-02':105,'2026-07-03':10,'2026-07-04':45,'2026-07-05':99,'2026-07-06':125,'2026-07-07':127,'2026-07-08':98,'2026-07-09':184,'2026-07-10':15,'2026-07-11':36,'2026-07-12':107,'2026-07-13':164,'2026-07-14':146,'2026-07-15':140,'2026-07-16':217,'2026-07-17':23,'2026-07-18':55,'2026-07-19':169,'2026-07-20':85,'2026-07-21':85,'2026-07-22':103,'2026-07-23':155,'2026-07-24':17,'2026-07-25':68,'2026-07-26':127,'2026-07-27':118,'2026-07-28':172,'2026-07-29':75,'2026-07-30':191,'2026-07-31':23,'2026-08-01':12,'2026-08-02':57,'2026-08-03':68,'2026-08-04':116,'2026-08-05':28,'2026-08-06':189,'2026-08-07':23,'2026-08-08':50,'2026-08-09':149,'2026-08-10':145,'2026-08-11':130,'2026-08-12':93,'2026-08-13':154,'2026-08-14':24,'2026-08-15':52,'2026-08-16':88,'2026-08-17':117,'2026-08-18':139,'2026-08-19':134,'2026-08-20':184,'2026-08-21':17,'2026-08-22':37,'2026-08-23':105,'2026-08-24':121,'2026-08-25':105,'2026-08-26':17,'2026-08-27':153,'2026-08-28':17,'2026-08-29':46,'2026-08-30':158,'2026-08-31':185,'2026-09-01':135,'2026-09-02':173,'2026-09-03':147,'2026-09-04':24,'2026-09-05':8,'2026-09-06':75,'2026-09-07':87,'2026-09-08':61,'2026-09-09':107,'2026-09-10':142,'2026-09-11':9,'2026-09-12':50,'2026-09-13':126,'2026-09-14':117,'2026-09-15':81,'2026-09-16':57,'2026-09-17':122,'2026-09-18':23,'2026-09-19':48,'2026-09-20':112,'2026-09-21':145,'2026-09-22':73,'2026-09-23':95,'2026-09-24':138,'2026-09-25':8,'2026-09-26':53,'2026-09-27':102,'2026-09-28':123,'2026-09-29':119,'2026-09-30':192,'2026-10-01':35,'2026-10-02':9,'2026-10-03':7,'2026-10-04':95,'2026-10-05':134,'2026-10-06':100,'2026-10-07':100,'2026-10-08':146,'2026-10-09':28,'2026-10-10':66,'2026-10-11':133,'2026-10-12':136,'2026-10-13':132,'2026-10-14':200,'2026-10-15':147,'2026-10-16':20,'2026-10-17':80,'2026-10-18':145,'2026-10-19':185,'2026-10-20':29,'2026-10-21':16,'2026-10-22':14,'2026-10-23':10,'2026-10-24':33,'2026-10-25':192,'2026-10-26':112,'2026-10-27':158,'2026-10-28':88,'2026-10-29':204,'2026-10-30':40,'2026-10-31':58,'2026-11-01':99,'2026-11-02':115,'2026-11-03':119,'2026-11-04':129,'2026-11-05':145,'2026-11-06':23,'2026-11-07':56,'2026-11-08':120,'2026-11-09':103,'2026-11-10':106,'2026-11-11':86,'2026-11-12':167,'2026-11-13':17,'2026-11-14':68,'2026-11-15':107,'2026-11-16':100,'2026-11-17':94,'2026-11-18':91,'2026-11-19':148,'2026-11-20':13,'2026-11-21':52,'2026-11-22':103,'2026-11-23':150,'2026-11-24':102,'2026-11-25':109,'2026-11-26':174,'2026-11-27':18,'2026-11-28':54,'2026-11-29':135,'2026-11-30':152,'2026-12-01':91},58:{'2026-07-01':169,'2026-07-02':527,'2026-07-03':146,'2026-07-04':167,'2026-07-05':1718,'2026-07-06':494,'2026-07-07':247,'2026-07-08':203,'2026-07-09':374,'2026-07-10':65,'2026-07-11':125,'2026-07-12':202,'2026-07-13':345,'2026-07-14':420,'2026-07-15':375,'2026-07-16':536,'2026-07-17':185,'2026-07-18':235,'2026-07-19':504,'2026-07-20':256,'2026-07-21':402,'2026-07-22':356,'2026-07-23':459,'2026-07-24':156,'2026-07-25':262,'2026-07-26':647,'2026-07-27':621,'2026-07-28':789,'2026-07-29':786,'2026-07-30':1242,'2026-07-31':299,'2026-08-01':93,'2026-08-02':293,'2026-08-03':289,'2026-08-04':402,'2026-08-05':127,'2026-08-06':550,'2026-08-07':127,'2026-08-08':222,'2026-08-09':515,'2026-08-10':502,'2026-08-11':540,'2026-08-12':493,'2026-08-13':559,'2026-08-14':155,'2026-08-15':317,'2026-08-16':536,'2026-08-17':441,'2026-08-18':406,'2026-08-19':511,'2026-08-20':553,'2026-08-21':148,'2026-08-22':274,'2026-08-23':584,'2026-08-24':525,'2026-08-25':504,'2026-08-26':261,'2026-08-27':816,'2026-08-28':311,'2026-08-29':427,'2026-08-30':913,'2026-08-31':1129,'2026-09-01':218,'2026-09-02':281,'2026-09-03':331,'2026-09-04':111,'2026-09-05':182,'2026-09-06':385,'2026-09-07':439,'2026-09-08':299,'2026-09-09':367,'2026-09-10':608,'2026-09-11':188,'2026-09-12':280,'2026-09-13':462,'2026-09-14':447,'2026-09-15':438,'2026-09-16':455,'2026-09-17':496,'2026-09-18':200,'2026-09-19':248,'2026-09-20':398,'2026-09-21':912,'2026-09-22':1057,'2026-09-23':807,'2026-09-24':1725,'2026-09-25':111,'2026-09-26':159,'2026-09-27':827,'2026-09-28':469,'2026-09-29':622,'2026-09-30':922,'2026-10-01':327,'2026-10-02':77,'2026-10-03':212,'2026-10-04':1177,'2026-10-05':74,'2026-10-06':88,'2026-10-07':123,'2026-10-08':580,'2026-10-09':205,'2026-10-10':213,'2026-10-11':413,'2026-10-12':221,'2026-10-13':1518,'2026-10-14':254,'2026-10-15':279,'2026-10-16':139,'2026-10-17':367,'2026-10-18':858,'2026-10-19':1427,'2026-10-20':110,'2026-10-21':31,'2026-10-22':28,'2026-10-23':14,'2026-10-24':50,'2026-10-25':283,'2026-10-26':947,'2026-10-27':285,'2026-10-28':635,'2026-10-29':605,'2026-10-30':349,'2026-10-31':391,'2026-11-01':96,'2026-11-02':157,'2026-11-03':394,'2026-11-04':666,'2026-11-05':984,'2026-11-06':54,'2026-11-07':93,'2026-11-08':362,'2026-11-09':268,'2026-11-10':302,'2026-11-11':347,'2026-11-12':854,'2026-11-13':143,'2026-11-14':221,'2026-11-15':826,'2026-11-16':434,'2026-11-17':630,'2026-11-18':663,'2026-11-19':844,'2026-11-20':45,'2026-11-21':107,'2026-11-22':805,'2026-11-23':423,'2026-11-24':331,'2026-11-25':392,'2026-11-26':855,'2026-11-27':190,'2026-11-28':260,'2026-11-29':762,'2026-11-30':1025,'2026-12-01':61},64:{'2026-08-10':1,'2026-11-01':1},69:{'2026-07-01':9,'2026-07-02':22,'2026-07-03':6,'2026-07-04':7,'2026-07-05':17,'2026-07-06':16,'2026-07-07':13,'2026-07-08':9,'2026-07-09':7,'2026-07-10':6,'2026-07-11':5,'2026-07-12':4,'2026-07-13':5,'2026-07-14':13,'2026-07-15':14,'2026-07-16':25,'2026-07-17':15,'2026-07-18':20,'2026-07-19':25,'2026-07-20':7,'2026-07-21':14,'2026-07-22':16,'2026-07-23':15,'2026-07-24':6,'2026-07-25':5,'2026-07-26':15,'2026-07-27':8,'2026-07-28':15,'2026-07-29':16,'2026-07-30':29,'2026-07-31':13,'2026-08-01':23,'2026-08-02':15,'2026-08-03':17,'2026-08-04':23,'2026-08-05':5,'2026-08-06':39,'2026-08-07':12,'2026-08-08':15,'2026-08-09':11,'2026-08-10':21,'2026-08-11':19,'2026-08-12':5,'2026-08-13':32,'2026-08-14':4,'2026-08-15':8,'2026-08-16':10,'2026-08-17':27,'2026-08-18':22,'2026-08-19':17,'2026-08-20':24,'2026-08-21':13,'2026-08-22':11,'2026-08-23':8,'2026-08-24':17,'2026-08-25':29,'2026-08-26':5,'2026-08-27':33,'2026-08-28':9,'2026-08-29':14,'2026-08-30':18,'2026-08-31':21,'2026-09-01':16,'2026-09-02':18,'2026-09-03':9,'2026-09-04':10,'2026-09-05':9,'2026-09-06':29,'2026-09-07':15,'2026-09-08':22,'2026-09-09':23,'2026-09-10':16,'2026-09-11':3,'2026-09-12':10,'2026-09-13':25,'2026-09-14':16,'2026-09-15':19,'2026-09-16':11,'2026-09-17':17,'2026-09-18':8,'2026-09-19':10,'2026-09-20':19}};
+const FR_D={64:0.677176,79:0.179757,80:0.091564,81:0.148764,88:0.117772,110:0.010698};
+const FR_M={64:0.677176,79:0.179757,80:0.091564,81:0.148764,88:0.117772,110:0.010698};
+const DV={86:31528.0,36:102234.52,19:7219.0,115:8.0,126:6.0,58:30660.81,91:54.71,98:1049.63,109:12561.0,84:26.0,69:30354.59,102:528.5,120:70.0,82:1.0,99:7210.0,129:1.0,87:2829.27};
+const MV={86:31528.0,36:102234.52,19:7219.0,115:8.0,126:6.0,58:30660.81,91:54.71,98:1049.63,109:12561.0,84:26.0,69:30354.59,102:528.5,120:70.0,82:1.0,99:7210.0,129:1.0,87:2829.27};
+const MOV={86:40391.14,19:61000.0,36:65224.25,115:29.0,132:8741.0,126:7.0,58:26609.32,91:35.04,98:2798.45,124:25120.0,109:20709.0,69:44868.97,102:677.91,129:4.0,114:3.74};
+const GL={19:{'d':0.02484,'dod':6.983851,'m':0.02484,'mom':0.33245,'yoy':0.0,'fy':111.03466,'cy':216.945179},36:{'d':4.657271,'dod':8.681753,'m':4.657271,'mom':6.672252,'yoy':5.272295,'fy':838.581248,'cy':2267.152366},58:{'d':2.200936,'dod':20.143708,'m':2.200936,'mom':1.513876,'yoy':2.751827,'fy':810.107234,'cy':1793.4875},64:{'d':0.677176,'dod':1.36491,'m':0.677176,'mom':0.428339,'yoy':12.1374,'fy':385.661396,'cy':619.689827},69:{'d':1.021894,'dod':1.531959,'m':1.021894,'mom':1.299375,'yoy':1.224733,'fy':187.005981,'cy':349.700055},72:{'d':0.0,'dod':0.0,'m':0.0,'mom':0.0,'yoy':2.196689,'fy':13.569532,'cy':250.239886},77:{'d':6.721459,'dod':0.0,'m':6.721459,'mom':3.450143,'yoy':1.18266,'fy':119.499935,'cy':334.933908},79:{'d':0.179757,'dod':0.179757,'m':0.179757,'mom':0.179757,'yoy':0.0,'fy':27.848865,'cy':60.847353},80:{'d':0.091564,'dod':0.202869,'m':0.091564,'mom':0.039967,'yoy':0.0,'fy':6.110311,'cy':11.507698},81:{'d':0.148764,'dod':0.148764,'m':0.148764,'mom':0.148764,'yoy':0.0,'fy':22.948228,'cy':52.947568},82:{'d':0.0145,'dod':0.348524,'m':0.0145,'mom':0.0,'yoy':0.0024,'fy':12.398952,'cy':23.899298},83:{'d':0.0,'dod':0.076485,'m':0.0,'mom':0.0,'yoy':0.10227,'fy':1.960247,'cy':11.647259},84:{'d':0.04144,'dod':-0.03792,'m':0.04144,'mom':0.0,'yoy':0.0,'fy':3.040871,'cy':7.858723},86:{'d':3.165944,'dod':0.274,'m':3.165944,'mom':4.455144,'yoy':0.859913,'fy':216.467922,'cy':443.887467},87:{'d':0.433196,'dod':0.0,'m':0.433196,'mom':0.0,'yoy':0.423935,'fy':30.567538,'cy':60.681752},88:{'d':0.117772,'dod':0.686572,'m':0.117772,'mom':0.117772,'yoy':0.0,'fy':27.471431,'cy':40.370673},91:{'d':0.327863,'dod':1.450823,'m':0.327863,'mom':0.220104,'yoy':1.42255,'fy':222.861195,'cy':449.826545},93:{'d':0.0,'dod':0.192373,'m':0.0,'mom':0.0,'yoy':0.0,'fy':0.9891,'cy':0.9891},98:{'d':0.773035,'dod':0.619119,'m':0.773035,'mom':0.178392,'yoy':0.529241,'fy':26.178861,'cy':104.983662},99:{'d':0.0936,'dod':0.0,'m':0.0936,'mom':0.0,'yoy':0.0,'fy':46.153863,'cy':244.645383},102:{'d':0.70565,'dod':8.749917,'m':0.70565,'mom':0.631827,'yoy':1.604947,'fy':489.5942,'cy':1288.522467},103:{'d':0.010562,'dod':0.683352,'m':0.010562,'mom':0.0,'yoy':0.027416,'fy':43.721226,'cy':75.476062},109:{'d':3.19454,'dod':8.619337,'m':3.19454,'mom':3.339439,'yoy':0.964177,'fy':560.533601,'cy':1061.831636},110:{'d':0.010698,'dod':0.242268,'m':0.010698,'mom':0.012889,'yoy':0.0,'fy':4.644015,'cy':4.888889},111:{'d':0.0,'dod':0.0,'m':0.0,'mom':0.0,'yoy':0.0,'fy':0.521011,'cy':7.003024},114:{'d':0.0,'dod':4.075728,'m':0.0,'mom':0.0,'yoy':0.0,'fy':116.82294,'cy':212.535015},115:{'d':0.02696,'dod':0.91141,'m':0.02696,'mom':0.07592,'yoy':0.0,'fy':25.06169,'cy':39.71584},116:{'d':0.309039,'dod':0.292597,'m':0.309039,'mom':0.328848,'yoy':0.092349,'fy':38.540591,'cy':62.330573},118:{'d':0.0,'dod':0.199405,'m':0.0,'mom':0.0,'yoy':0.00089,'fy':4.688366,'cy':6.72161},120:{'d':0.0214,'dod':0.062,'m':0.0214,'mom':0.0,'yoy':0.0,'fy':1.88396,'cy':2.832047},122:{'d':0.003881,'dod':0.000963,'m':0.003881,'mom':-0.017583,'yoy':-0.014462,'fy':2.750596,'cy':8.53398},123:{'d':0.0,'dod':0.0,'m':0.0,'mom':0.0,'yoy':0.0,'fy':0.056135,'cy':0.056135},124:{'d':0.0257,'dod':0.122416,'m':0.0257,'mom':0.120904,'yoy':0.0,'fy':11.892853,'cy':15.105439},126:{'d':0.04495,'dod':0.84333,'m':0.04495,'mom':0.02655,'yoy':0.0,'fy':5.03251,'cy':9.581378},128:{'d':0.0,'dod':0.684514,'m':0.0,'mom':0.0,'yoy':0.0,'fy':25.070935,'cy':48.993436},129:{'d':0.0,'dod':0.059544,'m':0.0,'mom':0.0,'yoy':0.0,'fy':1.270992,'cy':1.48522},131:{'d':0.0,'dod':0.194237,'m':0.0,'mom':0.0,'yoy':0.0,'fy':0.194237,'cy':0.194237},132:{'d':0.0,'dod':0.0,'m':0.0,'mom':0.017466,'yoy':0.0,'fy':1.264797,'cy':1.29275}};
+const ABSL_ASPH=0.9769, ABSL_BENZ=0.0231;
+const FREIGHT_IDS=new Set([64,79,80,81,88,110]);
+const RECON={g1all:23.81866,excl:0,g5all:1.22573,g2all:0,g6all:0,g4all:1.674788,
+  rpt_gl1:23.81866,rpt_g2:0,rpt_frt:1.225731,rpt_g6:0,
+  rpt_tot:25.044391,full_rev_tot:25.04439,full_tot:26.719178,gap:1.674787};
+
+function fmt(n,d){ if(n==null||isNaN(n)) return '—'; let s=n.toFixed(d||2); return s.replace(/\B(?=(\d{3})+(?!\d))/g,',') }
+function pct(a,b){ if(!b||b===0) return null; return ((a/b)-1)*100 }
+function momSig(v){ if(v==null||isNaN(v)) return 'N/A'; if(v>=20) return 'Strong +'; if(v>=0) return 'Positive'; if(v>=-15) return 'Neutral'; if(v>=-30) return 'Weak'; return 'Negative' }
+function momCls(v){ if(v==null||isNaN(v)) return 'mom-neu'; if(v>=20) return 'mom-up'; if(v>=0) return 'mom-up'; if(v>=-15) return 'mom-neu'; return 'mom-down' }
+
+function buildSBU(id){
+  let g=GL[id], name=SBU_MAP[id]||('SBU_'+id), fr_d=FR_D[id]||0, fr_m=FR_M[id]||0;
+  let daily=(g?(g.d||0):0);
+  let mtd=(g?(g.m||0):0);
+  let dod=((g?g.dod:0)||0);
+  let dv=DV[id]||0, mv=MV[id]||0, movv=MOV[id]||0;
+  let has_vol=mv>0||!!DV[id];
+  let moTgt=MONTH_TARGETS[name]||null;
+  let mtdTgt=moTgt?(moTgt*M_FACTOR):null;
+  let ach=(mtdTgt&&mtd>0)?(mtd/mtdTgt*100):null;
+  let momPct=(g?g.mom:0)>0?pct(mtd,(g?g.mom:0)):null;
+  let yoyPct=(g?g.yoy:0)>0?pct(mtd,(g?g.yoy:0)):null;
+  let proj=mtd>0?(mtd/DE*DM):0;
+  return [{id,code:name,name,src:'GL 3010001+2+5+6',
+    daily_rev:daily,dod_rev:dod,mtd_rev:mtd,mom_rev:(g?g.mom:0)||0,
+    yoy_rev:(g?g.yoy:0)||0,fy_ytd_rev:(g?g.fy:0)||0,cy_ytd_rev:(g?g.cy:0)||0,
+    daily_vol:dv,mtd_vol:mv,mom_vol:movv,has_vol:has_vol,
+    mtd_tgt_rev:mtdTgt,mo_tgt_rev:moTgt,
+    mtd_ach_pct:ach,mom_pct:momPct,yoy_pct:yoyPct,
+    proj_rev:proj,momentum:momSig(momPct),tgt:moTgt?('MTD='+fmt(mtdTgt)):'—'}];
+}
+
+function buildChannel(id,name,ratio){
+  let g=GL[id], base=g||{};
+  let daily=(base.d||0)*ratio, mtd=(base.m||0)*ratio;
+  let dod=(base.dod||0)*ratio, mom=(base.mom||0)*ratio, yoy=(base.yoy||0)*ratio;
+  let fy=(base.fy||0)*ratio, cy=(base.cy||0)*ratio;
+  let moTgt=name==='ABSL Asphalt'?MONTH_TARGETS['ABSL_Asphalt']:MONTH_TARGETS['Benzol'];
+  let mtdTgt=moTgt?moTgt*M_FACTOR:null;
+  let ach=mtdTgt&&mtd>0?(mtd/mtdTgt*100):null;
+  let proj=mtd>0?(mtd/DE*DM):0;
+  let momPct=mom>0?pct(mtd,mom):null;
+  return {id,code:name,name,src:'GL 3010001',
+    daily_rev:daily,dod_rev:dod,mtd_rev:mtd,mom_rev:mom,
+    yoy_rev:yoy,fy_ytd_rev:fy,cy_ytd_rev:cy,
+    daily_vol:0,mtd_vol:0,mom_vol:0,has_vol:false,
+    mtd_tgt_rev:mtdTgt,mo_tgt_rev:moTgt,
+    mtd_ach_pct:ach,mom_pct:momPct,yoy_pct:null,
+    proj_rev:proj,momentum:momSig(momPct),tgt:moTgt?('MTD='+fmt(mtdTgt)):'—'};
+}
+
+let ALL=[];
+// Rows shown on page 1 — every named ERP SBU, so total revenue ties to the GL.
+// Unnamed/unmapped journal IDs are excluded so no "SBU_xxx" rows appear.
+let sortedIDs=Object.keys(SBU_MAP).map(Number).sort((a,b)=>a-b);
+for(let id of sortedIDs){ let r=buildSBU(id); if(Array.isArray(r)) ALL.push(...r); else ALL.push(r); }
+
+// KPI cards
+let totalDaily=0,totalMTD=0,totalFY=0,totalCY=0,achList=[];
+ALL.forEach(r=>{ totalDaily+=r.daily_rev;totalMTD+=r.mtd_rev;totalFY+=r.fy_ytd_rev;totalCY+=r.cy_ytd_rev;if(r.mtd_ach_pct!=null)achList.push(r.mtd_ach_pct); });
+let avgAch=achList.length?(achList.reduce((a,b)=>a+b)/achList.length):null;
+let projME=totalMTD>0?(totalMTD/DE*DM):0;
+let kpiHTML='';
+kpiHTML+=`<div class="kpi-card"><div class="label">Daily Revenue (Dec 1)</div><div class="val">${fmt(totalDaily)} Cr</div><div class="sub">GL 3010001+2+5+6</div></div>`;
+kpiHTML+=`<div class="kpi-card"><div class="label">MTD Revenue (Dec 1–1)</div><div class="val">${fmt(totalMTD)} Cr</div><div class="sub">${DE}/${DM} days (${fmt(M_FACTOR*100,1)}%)</div></div>`;
+kpiHTML+=`<div class="kpi-card"><div class="label">Projected Month-End</div><div class="val">${fmt(projME)} Cr</div><div class="sub">Run rate: ${fmt(totalMTD/DE)} Cr/day</div></div>`;
+kpiHTML+=`<div class="kpi-card"><div class="label">Avg MTD Achievement</div><div class="val">${avgAch?fmt(avgAch,1)+'%':'N/A'}</div><div class="sub">${achList.length} SBUs with targets</div></div>`;
+kpiHTML+=`<div class="kpi-card"><div class="label">Yearly Revenue (CY YTD)</div><div class="val">${fmt(totalCY)} Cr</div><div class="sub">Jan 1 – December 01, 2026</div></div>`;
+kpiHTML+=`<div class="kpi-card"><div class="label">YTD Revenue FY26-27</div><div class="val">${fmt(totalFY)} Cr</div><div class="sub">Jul 1 – December 01, 2026</div></div>`;
+document.getElementById('kpi-row').innerHTML=kpiHTML;
+const MTD_KPI_HTML=kpiHTML;
+
+// MTD bar chart
+let byMTD=[...ALL].filter(r=>r.mtd_rev>0).sort((a,b)=>b.mtd_rev-a.mtd_rev).slice(0,15);
+let mtdChartHTML='';
+byMTD.forEach((r,i)=>{
+  let maxV=byMTD[0].mtd_rev, w=(r.mtd_rev/maxV*100).toFixed(0);
+  let clr=i<3?'#38bdf8':i<6?'#818cf8':i<9?'#a78bfa':'#64748b';
+  mtdChartHTML+=`<div class="bar-item"><div class="lbl">${r.code}</div><div class="bar-bg"><div class="bar-fill" style="width:${w}%;background:${clr}"></div></div><div class="bar-val">${fmt(r.mtd_rev)}</div></div>`;
+});
+document.getElementById('mtd-chart').innerHTML=mtdChartHTML;
+
+// MoM momentum
+let momCats={Strong:0,Positive:0,Neutral:0,Weak:0,Negative:0,'N/A':0};
+ALL.forEach(r=>{ let m=r.momentum; if(!m||m==='N/A') momCats['N/A']++; else if(m.startsWith('Strong')) momCats.Strong++; else if(m==='Positive') momCats.Positive++; else if(m==='Neutral') momCats.Neutral++; else if(m==='Weak') momCats.Weak++; else momCats.Negative++; });
+let momHTML='',totalS=ALL.length;
+['Strong','Positive','Neutral','Weak','Negative','N/A'].forEach(cat=>{
+  let cnt=momCats[cat], w=cnt/totalS*100;
+  let clr=cat==='Strong'?'#4ade80':cat==='Positive'?'#86efac':cat==='Neutral'?'#fbbf24':cat==='Weak'?'#f97316':cat==='Negative'?'#f87171':'#64748b';
+  momHTML+=`<div class="bar-item"><div class="lbl">${cat}</div><div class="bar-bg"><div class="bar-fill" style="width:${w.toFixed(0)}%;background:${clr}"></div></div><div class="bar-val">${cnt}</div></div>`;
+});
+document.getElementById('mom-chart').innerHTML=momHTML;
+
+// Insights
+let top3=[...ALL].filter(r=>r.mtd_rev>0).sort((a,b)=>b.mtd_rev-a.mtd_rev).slice(0,3);
+let bottom3=[...ALL].filter(r=>r.mtd_rev>0&&r.mtd_tgt_rev!=null).sort((a,b)=>a.mtd_ach_pct-b.mtd_ach_pct).slice(0,3);
+let riskSBUs=[...ALL].filter(r=>(r.momentum==='Negative'||r.momentum==='Weak')&&r.mtd_rev>0);
+let dormantSBUs=[...ALL].filter(r=>r.mtd_rev===0&&r.mtd_vol===0&&r.id!==64&&r.id!==79&&r.id!==80&&r.id!==81&&r.id!==88&&r.id!==110);
+let snapHTML='<div class="insight-box"><h3>Snapshot</h3><ul>';
+snapHTML+=`<li>Total MTD Revenue: <b>${fmt(totalMTD)} Cr</b> across ${ALL.filter(r=>r.mtd_rev>0).length} active SBUs</li>`;
+snapHTML+=`<li>Daily Revenue (Dec 1): <b>${fmt(totalDaily)} Cr</b></li>`;
+snapHTML+=`<li>Month Progress: <b>${DE}/${DM} (${fmt(M_FACTOR*100,1)}%)</b></li>`;
+snapHTML+=`<li>Projected Month-End: <b>${fmt(projME)} Cr</b></li>`;
+snapHTML+=`<li>Avg Daily Run Rate: <b>${fmt(totalMTD/DE)} Cr/day</b></li>`;
+snapHTML+=`<li>ERP Sync: Live query at load time</li>`;
+snapHTML+='</ul></div>';
+let hiHTML='<div class="insight-box"><h3>SBU Highlights</h3><ul>';
+top3.forEach(r=>hiHTML+=`<li class="pos">${r.code}: MTD ${fmt(r.mtd_rev)} Cr — leader (#${top3.indexOf(r)+1})</li>`);
+hiHTML+=`<li class="pos">AAFL (109): Daily ${fmt(GL[109]?GL[109].d:0)} Cr — strongest performer</li>`;
+hiHTML+=`<li>AEL (36): MTD ${fmt(GL[36]?GL[36].m:0)} Cr, FY YTD ${fmt(GL[36]?GL[36].fy:0)} Cr</li>`;
+hiHTML+=`<li>ACCL (58): MTD ${fmt(GL[58]?GL[58].m:0)} Cr</li>`;
+hiHTML+='</ul></div>';
+let rfHTML='<div class="insight-box"><h3>Risk Flags</h3><ul>';
+if(riskSBUs.length) rfHTML+=riskSBUs.map(r=>`<li class="neg">${r.code}: ${r.momentum} MoM — MTD ${fmt(r.mtd_rev)} Cr</li>`).join('');
+else rfHTML+='<li class="pos">No SBUs in Negative/Weak momentum range</li>';
+if(dormantSBUs.length>0) rfHTML+=`<li>Zero-revenue SBUs: ${dormantSBUs.map(r=>r.code).join(', ')}</li>`;
+rfHTML+='</ul></div>';
+document.getElementById('insights-row').innerHTML=snapHTML+hiHTML+rfHTML;
+
+// Reconciliation
+document.getElementById('rpt-gross').textContent=fmt(RECON.rpt_gl1)+' Cr';
+document.getElementById('rpt-3010002').textContent=fmt(RECON.rpt_g2)+' Cr';
+document.getElementById('rpt-freight').textContent=fmt(RECON.rpt_frt)+' Cr';
+document.getElementById('rpt-3010006').textContent=fmt(RECON.rpt_g6)+' Cr';
+document.getElementById('rpt-total').textContent=fmt(RECON.rpt_tot)+' Cr';
+document.getElementById('full-3010001').textContent=fmt(RECON.g1all)+' Cr';
+document.getElementById('full-3010002').textContent=fmt(RECON.g2all)+' Cr';
+document.getElementById('full-3010005').textContent=fmt(RECON.g5all)+' Cr';
+document.getElementById('full-3010006').textContent=fmt(RECON.g6all)+' Cr';
+document.getElementById('full-revenue-total').textContent=fmt(RECON.full_rev_tot)+' Cr';
+document.getElementById('full-3010004').textContent=fmt(RECON.g4all)+' Cr';
+document.getElementById('full-total').textContent=fmt(RECON.full_tot)+' Cr';
+document.getElementById('recon-note').textContent='Difference between report total and full GL total: '+fmt(RECON.gap)+' Cr, which is GL 3010004 other income (non-operating). Revenue subtotals use GL 3010001, 3010002, 3010005 and 3010006, net of returns, with ledger amounts already in BDT (no FX multiplier applied).';
+
+// Scorecard
+let top3IDs=new Set([...ALL].filter(r=>r.mtd_rev>0).sort((a,b)=>b.mtd_rev-a.mtd_rev).slice(0,3).map(r=>r.id));
+let SCORECARD_SORT='mtd_rev';
+let SCORECARD_FILTER='';
+let RANGE_START=null, RANGE_END=null;
+const MTD_HEAD=document.getElementById('scorecard-head').innerHTML;
+function countDays(s,e){ let a=new Date(s+'T00:00:00'), b=new Date(e+'T00:00:00'); return Math.round((b-a)/86400000)+1; }
+function applyDateFilter(){
+  let s=document.getElementById('df-start').value, e=document.getElementById('df-end').value;
+  if(!s||!e){ alert('Select both From and To dates'); return; }
+  if(s>e){ let t=s; s=e; e=t; document.getElementById('df-start').value=s; document.getElementById('df-end').value=e; }
+  RANGE_START=s; RANGE_END=e;
+  renderScorecard();
+}
+function resetDateFilter(){
+  RANGE_START=null; RANGE_END=null;
+  document.getElementById('df-start').value=''; document.getElementById('df-end').value='';
+  document.getElementById('df-status').textContent='';
+  renderScorecard();
+}
+function renderRangeKPIs(){
+  let s=RANGE_START, e=RANGE_END, days=countDays(s,e);
+  let totRev=0, totOrd=0, active=0;
+  ALL.forEach(r=>{
+    let revMap=HIST_REV[r.id]||{}, ordMap=HIST_ORD[r.id]||{};
+    let rev=0, ord=0;
+    for(let d in revMap){ if(d>=s&&d<=e) rev+=revMap[d]; }
+    for(let d in ordMap){ if(d>=s&&d<=e) ord+=ordMap[d]; }
+    totRev+=rev; totOrd+=ord; if(rev>0||ord>0) active++;
+  });
+  let html='';
+  html+=`<div class="kpi-card"><div class="label">Range Revenue</div><div class="val">${fmt(totRev)} Cr</div><div class="sub">${s} → ${e}</div></div>`;
+  html+=`<div class="kpi-card"><div class="label">Range Orders</div><div class="val">${totOrd.toLocaleString('en-US')}</div><div class="sub">Sales orders</div></div>`;
+  html+=`<div class="kpi-card"><div class="label">Avg Daily Revenue</div><div class="val">${fmt(totRev/days)} Cr</div><div class="sub">${days} days</div></div>`;
+  html+=`<div class="kpi-card"><div class="label">Avg Daily Orders</div><div class="val">${(totOrd/days).toFixed(1)}</div><div class="sub">${days} days</div></div>`;
+  html+=`<div class="kpi-card"><div class="label">Days in Range</div><div class="val">${days}</div><div class="sub">${s} → ${e}</div></div>`;
+  html+=`<div class="kpi-card"><div class="label">Active SBUs</div><div class="val">${active}</div><div class="sub">with revenue or orders</div></div>`;
+  document.getElementById('kpi-row').innerHTML=html;
+}
+function renderRangeScorecard(){
+  renderRangeKPIs();
+  let s=RANGE_START, e=RANGE_END, days=countDays(s,e);
+  let q=(SCORECARD_FILTER||'').toLowerCase();
+  let rows=ALL.map(r=>{
+    let revMap=HIST_REV[r.id]||{}, ordMap=HIST_ORD[r.id]||{};
+    let rev=0, ord=0;
+    for(let d in revMap){ if(d>=s&&d<=e) rev+=revMap[d]; }
+    for(let d in ordMap){ if(d>=s&&d<=e) ord+=ordMap[d]; }
+    return { code:r.code, id:r.id, rev:rev, ord:ord };
+  }).filter(x=>x.rev>0||x.ord>0).filter(x=>!q||x.code.toLowerCase().includes(q));
+  rows.sort((a,b)=>b.rev-a.rev);
+  document.getElementById('scorecard-head').innerHTML='<tr><th>SBU</th><th class="num">Revenue (Cr)</th><th class="num">Orders</th><th class="num">Avg Daily Rev (Cr)</th><th class="num">Avg Daily Orders</th><th class="num">Days</th></tr>';
+  let tbodyHTML='', totRev=0, totOrd=0;
+  rows.forEach((x,i)=>{
+    totRev+=x.rev; totOrd+=x.ord;
+    let topCls=i<3?' top-performer':'';
+    tbodyHTML+=`<tr class="${topCls}"><td>${x.code}</td><td class="num rev">${fmt(x.rev)}</td><td class="num">${x.ord.toLocaleString('en-US')}</td><td class="num">${fmt(x.rev/days)}</td><td class="num">${(x.ord/days).toFixed(1)}</td><td class="num">${days}</td></tr>`;
+  });
+  tbodyHTML+=`<tr style="background:#0f172a;font-weight:700"><td>Total (${rows.length} SBUs)</td><td class="num rev">${fmt(totRev)}</td><td class="num">${totOrd.toLocaleString('en-US')}</td><td class="num">${fmt(totRev/days)}</td><td class="num">${(totOrd/days).toFixed(1)}</td><td class="num">${days}</td></tr>`;
+  document.getElementById('scorecard-body').innerHTML=tbodyHTML;
+  document.getElementById('df-status').textContent='Range: '+s+' → '+e+' ('+days+' days) · '+rows.length+' SBUs';
+}
+function renderScorecard(){
+  if(RANGE_START&&RANGE_END){ renderRangeScorecard(); return; }
+  document.getElementById('scorecard-head').innerHTML=MTD_HEAD;
+  document.getElementById('kpi-row').innerHTML=MTD_KPI_HTML;
+  let sorted=[...ALL];
+  let sortBy=SCORECARD_SORT;
+  if(sortBy==='mtd_rev'||sortBy==='daily_rev'||sortBy==='proj_rev') sorted.sort((a,b)=>b[sortBy]-a[sortBy]);
+  else if(sortBy==='code') sorted.sort((a,b)=>a.code.localeCompare(b.code));
+  else sorted.sort((a,b)=>(b[sortBy]||0)-(a[sortBy]||0));
+  if(SCORECARD_FILTER){ let q=SCORECARD_FILTER.toLowerCase(); sorted=sorted.filter(r=>r.code.toLowerCase().includes(q)); }
+  let tbodyHTML='';
+  sorted.forEach((r,origIdx)=>{
+    let dodPct=r.dod_rev>0?pct(r.daily_rev,r.dod_rev):null;
+    let topCls=top3IDs.has(r.id)?' top-performer':'',idx=ALL.indexOf(r);
+    tbodyHTML+=`<tr class="sbu-row${topCls}" data-idx="${idx}" data-sbu="${r.id}">
+<td>${r.code} <span style="font-size:0.85rem;color:#94a3b8">${r.src}</span> <span class="chart-toggle" data-idx="${idx}">&#9654;</span></td>
+<td class="num">${fmt(r.daily_rev)}</td>
+<td class="num ${dodPct!=null&&dodPct>=0?'mom-up':dodPct!=null?'mom-down':''}">${dodPct!=null?fmt(dodPct,1)+'%':'—'}</td>
+<td class="num">${fmt(r.mtd_rev)}</td>
+<td class="num" style="color:#38bdf8">${r.mo_tgt_rev!=null?fmt(r.mo_tgt_rev):'—'}</td>
+<td class="num">${r.mtd_tgt_rev!=null?fmt(r.mtd_tgt_rev):'—'}</td>
+<td class="num ${r.mtd_ach_pct!=null&&r.mtd_ach_pct>=100?'mom-up':r.mtd_ach_pct!=null&&r.mtd_ach_pct<50?'mom-down':''}">${r.mtd_ach_pct!=null?fmt(r.mtd_ach_pct,1)+'%':'—'}</td>
+<td class="num ${r.mom_pct!=null&&r.mom_pct>0?'mom-up':r.mom_pct!=null?'mom-down':''}">${r.mom_pct!=null?fmt(r.mom_pct,1)+'%':'—'}</td>
+<td class="num">${r.yoy_pct!=null?fmt(r.yoy_pct,1)+'%':'—'}</td>
+<td class="num">${fmt(r.fy_ytd_rev)}</td>
+<td class="num">${fmt(r.cy_ytd_rev)}</td>
+<td class="num">${fmt(r.proj_rev)}</td>
+<td class="${momCls(r.mom_pct)}">${r.momentum}</td>
+<td class="num vol-cell">${r.has_vol&&r.mtd_vol!=null?fmt(r.mtd_vol,1):'—'}</td>
+<td class="num vol-cell">${r.has_vol&&r.daily_vol!=null?fmt(r.daily_vol,1):'—'}</td>
+<td></td></tr>
+<tr class="chart-row" id="cr-${idx}"><td colspan="16"><div class="chart-canvas-wrap"><canvas id="c${idx}" width="560" height="200"></canvas></div><div class="sbu-detail" id="sd-${idx}"></div></td></tr>`;
+  });
+  document.getElementById('scorecard-body').innerHTML=tbodyHTML;
+  // Re-bind chart toggle handlers
+  document.querySelectorAll('.chart-toggle').forEach(el=>{
+    el.addEventListener('click',function(e){ e.stopPropagation(); let idx=this.dataset.idx; let row=document.getElementById('cr-'+idx); let isOpen=row.classList.contains('open'); row.classList.toggle('open'); this.classList.toggle('open'); if(!isOpen){ drawSBUChart(idx); drawSBUDetail(idx); } });
+  });
+  document.querySelectorAll('.sbu-row').forEach(el=>{
+    el.addEventListener('click',function(){ let toggle=this.querySelector('.chart-toggle'); if(toggle) toggle.click(); });
+  });
+}
+renderScorecard();
+function sortScorecard(){ SCORECARD_SORT=document.getElementById('scorecard-sort').value; renderScorecard(); }
+function filterScorecard(){ SCORECARD_FILTER=document.getElementById('scorecard-filter').value; renderScorecard(); }
+
+// === CHART FUNCTIONS ===
+function drawAxes(ctx,w,h,pad,ymax,xlabels,ylabel){
+  ctx.strokeStyle='#334155';ctx.lineWidth=0.5;ctx.fillStyle='#94a3b8';ctx.font='11px monospace';
+  let cW=w-pad.left-pad.right,cH=h-pad.top-pad.bottom,ysteps=5;
+  for(let i=0;i<=ysteps;i++){ let y=pad.top+(cH/ysteps*i);ctx.beginPath();ctx.moveTo(pad.left,y);ctx.lineTo(w-pad.right,y);ctx.stroke();ctx.fillText(fmt(ymax-(ymax/ysteps*i),1),2,y+3); }
+  xlabels.forEach((l,i)=>{ ctx.fillText(l,pad.left+(cW/(xlabels.length-1)*i)-8,h-2); });
+  if(ylabel){ ctx.save();ctx.translate(8,pad.top+cH/2);ctx.rotate(-Math.PI/2);ctx.fillText(ylabel,-ctx.measureText(ylabel).width/2,0);ctx.restore(); }
+}
+
+function drawPortfolioDaily(){
+  let c=document.getElementById('portfolio-daily');if(!c)return;
+  let ctx=c.getContext('2d'),w=c.width,h=c.height,pad={top:25,right:30,bottom:25,left:50};
+  let dtMap={};TD.forEach(t=>{dtMap[t.d]=(dtMap[t.d]||0)+t.v;});
+  let dates=Object.keys(dtMap).sort(),vals=dates.map(d=>dtMap[d]);
+  if(!dates.length){
+    ctx.fillStyle='#94a3b8';ctx.font='13px sans-serif';
+    ctx.fillText('No daily revenue data yet for this period',20,40);
+    let st=document.getElementById('portfolio-stats'); if(st) st.innerHTML='<span>No data available</span>';
+    return;
+  }
+  let ymax=Math.max(...vals)*1.2;
+  let cW=w-pad.left-pad.right,cH=h-pad.top-pad.bottom;
+  drawAxes(ctx,w,h,pad,ymax,dates.map(d=>d.slice(8)),'Cr');
+  let barGap=4,barW=Math.max(6,cW/dates.length-barGap);
+  let bars=[]; // store for hover
+  vals.forEach((v,i)=>{
+    let x=pad.left+(cW/(vals.length-1)*i)-barW/2,hb=(v/ymax*cH);
+    let grad=ctx.createLinearGradient(0,pad.top+cH-hb,0,pad.top+cH);
+    grad.addColorStop(0,'#38bdf8');grad.addColorStop(1,'#1d4ed8');
+    ctx.fillStyle=grad;ctx.fillRect(x,pad.top+cH-hb,barW,hb);
+    ctx.fillStyle='#e2e8f0';ctx.font='10px monospace';ctx.fillText(fmt(v,2),x-4,pad.top+cH-hb-2);
+    bars.push({x:x, w:barW, v:v, d:dates[i]});
+  });
+  let cum=0,cumVals=vals.map(v=>cum+=v);
+  ctx.strokeStyle='#fbbf24';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();
+  cumVals.forEach((cv,i)=>{ let x=pad.left+(cW/(cumVals.length-1)*i),y=pad.top+cH-(cv/Math.max(...cumVals)*1.1*cH);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y); });
+  ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#fbbf24';ctx.font='10px monospace';ctx.fillText('MTD:'+fmt(cum,2),pad.left+cW-55,pad.top+10);
+  // Summary stats
+  let avgDaily=vals.reduce((a,b)=>a+b,0)/vals.length,peakDay=dates[vals.indexOf(Math.max(...vals))];
+  let trendDir='Stable',firstHalf=vals.slice(0,Math.floor(vals.length/2)).reduce((a,b)=>a+b,0);
+  let secondHalf=vals.slice(Math.ceil(vals.length/2)).reduce((a,b)=>a+b,0);
+  if(secondHalf>firstHalf*1.1) trendDir='Rising ↑'; else if(firstHalf>secondHalf*1.1) trendDir='Dipping ↓';
+  document.getElementById('portfolio-stats').innerHTML=`<span>Avg Daily: <b>${fmt(avgDaily)} Cr</b></span><span>Peak: <b>${peakDay.slice(5)} (${fmt(Math.max(...vals))} Cr)</b></span><span>Trend: <b>${trendDir}</b></span><span>Range: <b>${fmt(Math.min(...vals))}–${fmt(Math.max(...vals))} Cr</b></span>`;
+  // Hover tooltip
+  let tip=document.createElement('div');tip.id='pd-tip';tip.style.cssText='position:absolute;display:none;background:#0f172a;color:#e2e8f0;padding:4px 8px;border-radius:4px;font-size:13px;pointer-events:none;border:1px solid #38bdf8;white-space:nowrap;z-index:99';
+  let wrap=c.parentElement;if(wrap.style.position!=='relative') wrap.style.position='relative';wrap.appendChild(tip);
+  let oldHover=null;
+  c.onmousemove=function(e){
+    let rect=c.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
+    let found=null;
+    bars.forEach(b=>{if(mx>=b.x&&mx<=b.x+b.w&&my>=pad.top&&my<=pad.top+cH)found=b;});
+    if(found){
+      tip.style.display='block';tip.style.left=(e.clientX-rect.left+12)+'px';tip.style.top=(e.clientY-rect.top-22)+'px';
+      tip.textContent=found.d.slice(5)+': '+fmt(found.v,2)+' Cr';
+      if(oldHover!==found){ c.style.cursor='pointer'; oldHover=found; }
+    }else{ tip.style.display='none';oldHover=null;c.style.cursor='crosshair'; }
+  };
+  c.onmouseleave=function(){ tip.style.display='none';oldHover=null; };
+}
+
+function drawTop5Stacked(){
+  let c=document.getElementById('top5-stacked');if(!c)return;
+  let ctx=c.getContext('2d'),w=c.width,h=c.height,pad={top:25,right:20,bottom:25,left:45};
+  ctx.clearRect(0,0,w,h);
+  let byMTD=[...ALL].filter(r=>r.mtd_rev>0).sort((a,b)=>b.mtd_rev-a.mtd_rev).slice(0,5);
+  let colors=['#38bdf8','#818cf8','#c084fc','#f472b6','#fbbf24'];
+  let dates=[...new Set(TD.map(t=>t.d))].sort();
+  if(!dates.length){
+    ctx.fillStyle='#94a3b8';ctx.font='13px sans-serif';
+    ctx.fillText('No daily data yet',20,40);
+    return;
+  }
+  let cW=w-pad.left-pad.right,cH=h-pad.top-pad.bottom;
+  let maxStack=0;
+  dates.forEach(d=>{ let stack=byMTD.reduce((s,r)=>s+(TD.filter(t=>t.d===d&&t.s===r.id).reduce((a,b)=>a+b.v,0)),0);maxStack=Math.max(maxStack,stack); });
+  maxStack*=1.15;
+  drawAxes(ctx,w,h,pad,maxStack,dates.map(d=>d.slice(8)),'Cr');
+  byMTD.forEach((r,i)=>{ ctx.fillStyle=colors[i];ctx.fillRect(w-130,8+i*14,10,10);ctx.fillStyle='#e2e8f0';ctx.font='11px sans-serif';ctx.fillText(r.code,w-116,17+i*14); });
+  let barGap=3,barW=Math.max(8,cW/dates.length-barGap);
+  let segments=[]; // store for hover
+  dates.forEach((d,di)=>{
+    let x=pad.left+(cW/(dates.length-1)*di)-barW/2,sy=pad.top+cH;
+    byMTD.forEach((r,si)=>{ let v=TD.filter(t=>t.d===d&&t.s===r.id).reduce((a,b)=>a+b.v,0);sy-=(v/maxStack*cH);ctx.fillStyle=colors[si];ctx.fillRect(x,sy,barW,v/maxStack*cH);segments.push({x:x,w:barW,t:sy,h:v/maxStack*cH,sbu:r.code,v:v,di:di,si:si}); });
+  });
+  // Hover tooltip
+  let tip=document.createElement('div');tip.id='t5-tip';tip.style.cssText='position:absolute;display:none;background:#0f172a;color:#e2e8f0;padding:4px 8px;border-radius:4px;font-size:13px;pointer-events:none;border:1px solid #38bdf8;white-space:nowrap;z-index:99';
+  let wrap=c.parentElement;if(wrap.style.position!=='relative') wrap.style.position='relative';wrap.appendChild(tip);
+  c.onmousemove=function(e){
+    let rect=c.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
+    let found=segments.filter(s=>mx>=s.x&&mx<=s.x+s.w&&my>=s.t&&my<=s.t+s.h).pop();
+    if(found){
+      tip.style.display='block';tip.style.left=(e.clientX-rect.left+12)+'px';tip.style.top=(e.clientY-rect.top-22)+'px';
+      tip.textContent=found.sbu+': '+fmt(found.v,2)+' Cr';
+      c.style.cursor='pointer';
+    }else{ tip.style.display='none';c.style.cursor='crosshair'; }
+  };
+  c.onmouseleave=function(){ tip.style.display='none'; };
+}
+
+function drawSBUChart(idx){
+  let r=ALL[idx],c=document.getElementById('c'+idx);if(!c||!r)return;
+  let ctx=c.getContext('2d'),w=c.width,h=c.height,pad={top:20,right:30,bottom:22,left:50};
+  ctx.clearRect(0,0,w,h);
+  let days=TD.filter(t=>t.s===r.id);
+  if(!days.length){ctx.fillStyle='#64748b';ctx.font='13px sans-serif';ctx.fillText('No daily data for '+r.code,20,40);return;}
+  let dates=[...new Set(days.map(t=>t.d))].sort(),vals=dates.map(d=>days.filter(t=>t.d===d).reduce((a,b)=>a+b.v,0));
+  let ymax=Math.max(...vals)*1.3||1,cW=w-pad.left-pad.right,cH=h-pad.top-pad.bottom;
+  ctx.fillStyle='#f8fafc';ctx.font='bold 13px sans-serif';ctx.fillText(r.code+' Daily Revenue Trend (Cr) — Click bars for values',pad.left,pad.top-5);
+  drawAxes(ctx,w,h,pad,ymax,dates.map(d=>d.slice(8)),'');
+  let barGap=3,barW=Math.max(8,cW/dates.length-barGap);
+  let sbuBars=[];
+  let palette=['#38bdf8','#818cf8','#c084fc','#f472b6','#fbbf24','#4ade80','#fb923c'];
+  vals.forEach((v,i)=>{ let x=pad.left+(cW/(vals.length-1)*i)-barW/2,hb=(v/ymax*cH);let clr=palette[i%palette.length];ctx.fillStyle=i===vals.length-1?'#38bdf8':clr;ctx.fillRect(x,pad.top+cH-hb,barW,hb);ctx.fillStyle='#e2e8f0';ctx.font='10px monospace';ctx.fillText(fmt(v,2),x-3,pad.top+cH-hb-2);sbuBars.push({x:x,w:barW,v:v,d:dates[i]}); });
+  let cum=0,cumVals=vals.map(v=>cum+=v);
+  ctx.strokeStyle='#fbbf24';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();
+  cumVals.forEach((cv,i)=>{ ctx.lineTo(pad.left+(cW/(cumVals.length-1)*i),pad.top+cH-(cv/Math.max(...cumVals)*1.15*cH)); });
+  ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#fbbf24';ctx.font='10px monospace';ctx.fillText('MTD:'+fmt(cum,2),pad.left+cW-55,pad.top+10);
+  if(r.mtd_tgt_rev!=null){ let tY=pad.top+cH-((r.mtd_tgt_rev/DE)/ymax*cH);ctx.strokeStyle='#f87171';ctx.lineWidth=1;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(pad.left,tY);ctx.lineTo(pad.left+cW,tY);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#f87171';ctx.font='10px monospace';ctx.fillText('Tgt/day:'+fmt(r.mtd_tgt_rev/DE,2),pad.left,tY-3); }
+  // Click to show value
+  c.onclick=function(e){
+    let rect=c.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
+    let found=sbuBars.find(b=>mx>=b.x&&mx<=b.x+b.w&&my>=pad.top&&my<=pad.top+cH);
+    if(found){ let old=c.dataset.selected; if(old==found.d){ delete c.dataset.selected;ctx.clearRect(0,0,w,h);drawSBUChart(idx);return; }
+      c.dataset.selected=found.d;ctx.save();ctx.fillStyle='#fbbf24';ctx.font='bold 11px sans-serif';
+      ctx.fillText(found.d.slice(5)+': '+fmt(found.v,2)+' Cr',found.x+found.w/2-30,pad.top+cH-(found.v/ymax*cH)-10);ctx.restore();
+    }
+  };
+}
+
+function drawSBUDetail(idx){
+  let r=ALL[idx],el=document.getElementById('sd-'+idx);
+  if(!el||!r)return;
+  let sbu=r.id;
+  let bdtMap=TD_BDT[sbu]||{};
+  let ordMap={};
+  ORD_TD.forEach(t=>{ if(t.s===sbu) ordMap[t.d]=(ordMap[t.d]||0)+t.c; });
+  let dates=[...new Set([...Object.keys(bdtMap),...Object.keys(ordMap)])].sort();
+  let moTgt=r.mo_tgt_rev;
+  let dayTgtBdt = moTgt!=null ? moTgt*10000000/DM : null;
+  let moTgtBdt = moTgt!=null ? moTgt*10000000 : null;
+  let dailyOrders=ORD_DAILY[sbu]||0;
+  let mtdOrders=ORD_MTD[sbu]||0;
+  let bdt=n=>Math.round(n).toLocaleString('en-US');
+  let sumRev=0,sumOrd=0;
+  let rows='';
+  dates.forEach(d=>{
+    let rev=bdtMap[d]||0, ord=ordMap[d]||0;
+    sumRev+=rev; sumOrd+=ord;
+    rows+=`<tr><td>${d.slice(5)}</td><td class="num rev">${bdt(rev)}</td><td class="num">${ord.toLocaleString('en-US')}</td><td class="num">${dayTgtBdt!=null?bdt(dayTgtBdt):'—'}</td></tr>`;
+  });
+  let sumTgt = dayTgtBdt!=null ? dayTgtBdt*dates.length : null;
+  el.innerHTML=`
+    <div class="sbu-detail-summary">
+      <span>Daily Orders: <b>${dailyOrders.toLocaleString('en-US')}</b></span>
+      <span>MTD Orders: <b>${mtdOrders.toLocaleString('en-US')}</b></span>
+      <span>Daily Rev Target: <b>${dayTgtBdt!=null?bdt(dayTgtBdt)+' BDT':'—'}</b></span>
+      <span>Monthly Rev Target: <b>${moTgtBdt!=null?bdt(moTgtBdt)+' BDT':'—'}</b></span>
+    </div>
+    <div class="sbu-detail-table"><table>
+      <thead><tr><th>Date</th><th class="num">Revenue (BDT)</th><th class="num">Orders</th><th class="num">Rev Target (BDT)</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td>Total</td><td class="num rev">${bdt(sumRev)}</td><td class="num">${sumOrd.toLocaleString('en-US')}</td><td class="num">${sumTgt!=null?bdt(sumTgt):'—'}</td></tr></tfoot>
+    </table></div>`;
+}
+
+window.addEventListener('load',function(){ document.getElementById('loading-overlay').classList.add('hidden'); try{ drawPortfolioDaily(); drawTop5Stacked(); }catch(e){ } });
+// Set date filter bounds from available FY history
+(function(){
+  let mn=null,mx=null;
+  Object.values(HIST_REV).forEach(m=>Object.keys(m).forEach(d=>{ if(!mn||d<mn)mn=d; if(!mx||d>mx)mx=d; }));
+  let ds=document.getElementById('df-start'), de=document.getElementById('df-end');
+  if(mn){ ds.min=mn; de.min=mn; } if(mx){ ds.max=mx; de.max=mx; }
+})();
 </script>
 </body>
 </html>
